@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://cn6vxtkukrvsr"]
+[gd_scene load_steps=4 format=3 uid="uid://cn6vxtkukrvsr"]
 
 [ext_resource type="PackedScene" uid="uid://qb00tedjgo81" path="res://scenes/player.tscn" id="1_kwcxs"]
+[ext_resource type="PackedScene" uid="uid://dpr1qlr3woys2" path="res://scenes/boss.tscn" id="2_yowm7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khboq"]
 size = Vector2(395, 31.5)
@@ -22,3 +23,6 @@ shape = SubResource("RectangleShape2D_khboq")
 
 [node name="player" parent="." instance=ExtResource("1_kwcxs")]
 position = Vector2(-157, -66)
+
+[node name="boss" parent="." instance=ExtResource("2_yowm7")]
+position = Vector2(114, -45)
