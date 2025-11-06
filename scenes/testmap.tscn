@@ -1,28 +1,28 @@
 [gd_scene load_steps=4 format=3 uid="uid://cn6vxtkukrvsr"]
 
 [ext_resource type="PackedScene" uid="uid://qb00tedjgo81" path="res://scenes/player.tscn" id="1_kwcxs"]
-[ext_resource type="PackedScene" uid="uid://dpr1qlr3woys2" path="res://scenes/boss.tscn" id="2_yowm7"]
+[ext_resource type="PackedScene" uid="uid://dpr1qlr3woys2" path="res://scenes/entities/boss/boss.tscn" id="2_yowm7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khboq"]
-size = Vector2(395, 31.5)
+size = Vector2(1147, 31.5)
 
 [node name="TestMap" type="Node2D"]
 
 [node name="Floor" type="StaticBody2D" parent="."]
 
 [node name="ColorRect" type="ColorRect" parent="Floor"]
-offset_left = -198.0
+offset_left = -729.0
 offset_top = -16.0
-offset_right = 198.0
+offset_right = 418.0
 offset_bottom = 16.0
 color = Color(0.12955844, 0.12955847, 0.12955844, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
-position = Vector2(0, -0.25)
+position = Vector2(-156.5, -0.25)
 shape = SubResource("RectangleShape2D_khboq")
 
 [node name="player" parent="." instance=ExtResource("1_kwcxs")]
-position = Vector2(-157, -66)
+position = Vector2(-580, -50)
 
 [node name="boss" parent="." instance=ExtResource("2_yowm7")]
-position = Vector2(114, -45)
+position = Vector2(176, -75)

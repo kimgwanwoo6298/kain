@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://cefh576la7ywv"]
+
+[ext_resource type="Texture2D" uid="uid://3lh6pt1j21sw" path="res://ASSET/boss/Fire.png" id="1_butte"]
+[ext_resource type="Script" uid="uid://b60l2k340ovjl" path="res://script/boss_projectile.gd" id="1_pkixc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkixc"]
+atlas = ExtResource("1_butte")
+region = Rect2(0, 0, 16, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jryna"]
+atlas = ExtResource("1_butte")
+region = Rect2(16, 0, 16, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_br2sg"]
+atlas = ExtResource("1_butte")
+region = Rect2(32, 0, 16, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j84g4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkixc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jryna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_br2sg")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0vo4"]
+size = Vector2(27, 43)
+
+[node name="BossProjectile" type="Area2D"]
+script = ExtResource("1_pkixc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(4.9999995, -6.4999995)
+scale = Vector2(1.625, 1.4642859)
+sprite_frames = SubResource("SpriteFrames_j84g4")
+animation = &"fire"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5.5, -6.5)
+shape = SubResource("RectangleShape2D_f0vo4")

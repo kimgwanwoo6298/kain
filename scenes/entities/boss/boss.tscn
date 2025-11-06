@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://dpr1qlr3woys2"]
+[gd_scene load_steps=49 format=3 uid="uid://dpr1qlr3woys2"]
 
 [ext_resource type="Script" uid="uid://ccujd0liaj1qq" path="res://script/boss.gd" id="1_neq0i"]
 [ext_resource type="Texture2D" uid="uid://besxcuh6tkpdc" path="res://ASSET/boss/Dead_anin.png" id="2_jncid"]
@@ -123,6 +123,58 @@ region = Rect2(480, 0, 80, 80)
 atlas = ExtResource("2_jncid")
 region = Rect2(560, 0, 80, 80)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkk0s"]
+atlas = ExtResource("2_jncid")
+region = Rect2(80, 160, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e47fp"]
+atlas = ExtResource("2_jncid")
+region = Rect2(880, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lk3e5"]
+atlas = ExtResource("2_jncid")
+region = Rect2(800, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r44tc"]
+atlas = ExtResource("2_jncid")
+region = Rect2(720, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3nis"]
+atlas = ExtResource("2_jncid")
+region = Rect2(640, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx0lm"]
+atlas = ExtResource("2_jncid")
+region = Rect2(560, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsdri"]
+atlas = ExtResource("2_jncid")
+region = Rect2(480, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byvkb"]
+atlas = ExtResource("2_jncid")
+region = Rect2(400, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw0cs"]
+atlas = ExtResource("2_jncid")
+region = Rect2(320, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymahg"]
+atlas = ExtResource("2_jncid")
+region = Rect2(240, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atad4"]
+atlas = ExtResource("2_jncid")
+region = Rect2(160, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmdpp"]
+atlas = ExtResource("2_jncid")
+region = Rect2(80, 240, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0w43j"]
+atlas = ExtResource("2_jncid")
+region = Rect2(0, 240, 80, 80)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_lngmi"]
 animations = [{
 "frames": [{
@@ -234,32 +286,72 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkk0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e47fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lk3e5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r44tc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3nis")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx0lm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsdri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byvkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cw0cs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymahg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atad4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmdpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0w43j")
+}],
+"loop": false,
+"name": &"teleport",
+"speed": 18.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_neq0i"]
-size = Vector2(49, 53)
+size = Vector2(851, 343.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jncid"]
 size = Vector2(51.5, 52.5)
 
 [node name="boss" type="Node2D"]
+scale = Vector2(2, 2)
 script = ExtResource("1_neq0i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_lngmi")
-animation = &"attack_melee"
-frame = 7
-frame_progress = 1.0
+animation = &"teleport"
 
 [node name="DetectionRange" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange"]
-position = Vector2(-0.5, 0.5)
+position = Vector2(12.5, -11.25)
 shape = SubResource("RectangleShape2D_neq0i")
-
-[node name="AttackCooldown" type="Timer" parent="."]
-wait_time = 2.0
-one_shot = true
+debug_color = Color(1, 1, 1, 0.41960785)
 
 [node name="MeleeHitbox" type="Area2D" parent="."]
 
@@ -267,3 +359,16 @@ one_shot = true
 position = Vector2(17.25, 0.75)
 shape = SubResource("RectangleShape2D_jncid")
 disabled = true
+debug_color = Color(0.43243012, 0.19954824, 0.012096701, 0.41960785)
+
+[node name="RangedAttackTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="StanceTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="TeleportDelayTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
