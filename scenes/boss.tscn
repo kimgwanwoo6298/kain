@@ -1,7 +1,7 @@
 [gd_scene load_steps=36 format=3 uid="uid://dpr1qlr3woys2"]
 
 [ext_resource type="Script" uid="uid://ccujd0liaj1qq" path="res://script/boss.gd" id="1_neq0i"]
-[ext_resource type="Texture2D" uid="uid://besxcuh6tkpdc" path="res://boss/Dead_anin.png" id="2_jncid"]
+[ext_resource type="Texture2D" uid="uid://besxcuh6tkpdc" path="res://ASSET/boss/Dead_anin.png" id="2_jncid"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qnbj4"]
 atlas = ExtResource("2_jncid")

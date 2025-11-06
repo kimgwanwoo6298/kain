@@ -1,0 +1,14 @@
+[gd_scene load_steps=0 format=3 uid="uid://map"]
+
+[ext_resource type="PackedScene" path="./Layer_4_0.tscn" id="0_id"]
+[ext_resource type="PackedScene" path="./Layer_3_1.tscn" id="1_id"]
+[ext_resource type="PackedScene" path="./Layer_2_2.tscn" id="2_id"]
+[ext_resource type="PackedScene" path="./Layer_1_3.tscn" id="3_id"]
+[ext_resource type="PackedScene" path="./Layer_0_4.tscn" id="4_id"]
+
+[node name="map" type="Node2D"]
+[node name="Layer_0_4" parent="." instance=ExtResource("4_id")]
+[node name="Layer_1_3" parent="." instance=ExtResource("3_id")]
+[node name="Layer_2_2" parent="." instance=ExtResource("2_id")]
+[node name="Layer_3_1" parent="." instance=ExtResource("1_id")]
+[node name="Layer_4_0" parent="." instance=ExtResource("0_id")]
