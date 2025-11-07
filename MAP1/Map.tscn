@@ -1,0 +1,16 @@
+[gd_scene load_steps=0 format=3 uid="uid://bmvumvey10mvj"]
+
+[ext_resource type="PackedScene" uid="uid://c4jupoSiyQO" id="0_id" path="Layer_5_0.tscn"]
+[ext_resource type="PackedScene" uid="uid://cTf9xXTpVTf" id="1_id" path="Layer_4_1.tscn"]
+[ext_resource type="PackedScene" uid="uid://cDX0iTUfsQC" id="2_id" path="Layer_3_2.tscn"]
+[ext_resource type="PackedScene" uid="uid://cZrsJqGGlTF" id="3_id" path="Layer_2_3.tscn"]
+[ext_resource type="PackedScene" uid="uid://cSSTkuJpwQx" id="4_id" path="plant_4.tscn"]
+[ext_resource type="PackedScene" uid="uid://cvEmu7RFhRL" id="5_id" path="tree_5.tscn"]
+
+[node name="map" type="Node2D"]
+[node name="tree_5" parent="." instance=ExtResource("5_id")]
+[node name="plant_4" parent="." instance=ExtResource("4_id")]
+[node name="Layer_2_3" parent="." instance=ExtResource("3_id")]
+[node name="Layer_3_2" parent="." instance=ExtResource("2_id")]
+[node name="Layer_4_1" parent="." instance=ExtResource("1_id")]
+[node name="Layer_5_0" parent="." instance=ExtResource("0_id")]

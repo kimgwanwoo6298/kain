@@ -84,3 +84,5 @@ scale = Vector2(4.2695317, 4.2695317)
 texture = ExtResource("6_5pab1")
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("8_ka6nf")]
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

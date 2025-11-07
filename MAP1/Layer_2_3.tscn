@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cKKn9UQkiQ3"]
+
+[ext_resource type="TileSet" id="tileset_id" path="tileset.tres"]
+
+[node name="Layer_2_3" type="TileMapLayer"]
+collision_enabled = false
+tile_set = ExtResource("tileset_id")
+tile_map_data = PackedByteArray(0, 0)
