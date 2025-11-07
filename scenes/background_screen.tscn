@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0pm5bglyonh1"]
+
+[ext_resource type="Script" uid="uid://cchiwlwx6k6j1" path="res://script/background_screen.gd" id="1_3klyg"]
+[ext_resource type="Texture2D" uid="uid://d31xsi7j1g4lm" path="res://ASSET/배경/Blue.png" id="2_g4rv2"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+script = ExtResource("1_3klyg")
+"배경이미지" = ExtResource("2_g4rv2")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
+motion_mirroring = Vector2(1024, 1024)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer"]
+texture_repeat = 2
+scale = Vector2(4, 4)
+texture = ExtResource("2_g4rv2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)

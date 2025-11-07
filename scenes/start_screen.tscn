@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3 uid="uid://dxogck0ojq0ed"]
+
+[ext_resource type="Script" uid="uid://cswekoscoj8p1" path="res://script/start_screen.gd" id="1_o30b1"]
+[ext_resource type="FontFile" uid="uid://qar60trf3w1n" path="res://ASSET/폰트/DOSGothic.ttf" id="1_tx5wa"]
+[ext_resource type="Texture2D" uid="uid://7kr0kpndqrfn" path="res://ASSET/player/animations/breathing-idle/south/frame_000.png" id="2_hm208"]
+[ext_resource type="Texture2D" uid="uid://dinmn7n7p6eug" path="res://ASSET/player/animations/fireball/east/frame_000.png" id="3_5pab1"]
+[ext_resource type="Texture2D" uid="uid://cnwe4ybsxg8g0" path="res://ASSET/player/animations/jumping-1/east/frame_001.png" id="4_o30b1"]
+[ext_resource type="Texture2D" uid="uid://vfbc0mco3qlt" path="res://ASSET/player/animations/running-6-frames/east/frame_000.png" id="5_ka6nf"]
+[ext_resource type="Texture2D" uid="uid://br5mo0qvfe6ic" path="res://ASSET/player/rotations/east.png" id="6_5pab1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_o7i0r"]
+font = ExtResource("1_tx5wa")
+font_size = 100
+font_color = Color(0.71470773, 0.9125627, 1, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o30b1")
+
+[node name="게임제목" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -258.0
+offset_right = 120.0
+offset_bottom = -157.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "KAIN"
+label_settings = SubResource("LabelSettings_o7i0r")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -213.0
+offset_top = -83.0
+offset_right = -5.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_tx5wa")
+theme_override_font_sizes/font_size = 50
+text = "게임시작"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(120, 470)
+scale = Vector2(5.3125, 4.2572775)
+texture = ExtResource("2_hm208")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(1122, 462.99997)
+scale = Vector2(3.8115222, 3.8115222)
+texture = ExtResource("3_5pab1")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(614.4375, 441.5625)
+scale = Vector2(4.736328, 4.736328)
+texture = ExtResource("4_o30b1")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(865.56244, 470.43744)
+scale = Vector2(4.1699233, 4.1699233)
+texture = ExtResource("5_ka6nf")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+position = Vector2(366.375, 470.62494)
+scale = Vector2(4.2695317, 4.2695317)
+texture = ExtResource("6_5pab1")
