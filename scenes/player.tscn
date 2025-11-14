@@ -1,12 +1,18 @@
-[gd_scene load_steps=23 format=3 uid="uid://qb00tedjgo81"]
+[gd_scene load_steps=31 format=3 uid="uid://qb00tedjgo81"]
 
 [ext_resource type="Script" uid="uid://dn6uq5da7binv" path="res://script/player.gd" id="1_60mlk"]
 [ext_resource type="Texture2D" uid="uid://7kr0kpndqrfn" path="res://ASSET/player/animations/breathing-idle/south/frame_000.png" id="2_i4ail"]
+[ext_resource type="Texture2D" uid="uid://dinmn7n7p6eug" path="res://ASSET/player/animations/fireball/east/frame_000.png" id="2_ujl30"]
+[ext_resource type="Texture2D" uid="uid://bx808kkr1kd7u" path="res://ASSET/player/animations/fireball/east/frame_001.png" id="3_31cv2"]
 [ext_resource type="Texture2D" uid="uid://dna023swpvjja" path="res://ASSET/player/animations/breathing-idle/south/frame_001.png" id="3_a38lo"]
 [ext_resource type="Texture2D" uid="uid://b2moi1i7b5jnc" path="res://ASSET/player/animations/breathing-idle/south/frame_002.png" id="4_4ni07"]
+[ext_resource type="Texture2D" uid="uid://ddj842j6ojull" path="res://ASSET/player/animations/fireball/east/frame_002.png" id="4_pf23h"]
+[ext_resource type="Texture2D" uid="uid://51kwma7r60d3" path="res://ASSET/player/animations/fireball/east/frame_003.png" id="5_dt7fs"]
 [ext_resource type="Texture2D" uid="uid://5majkhx85bqe" path="res://ASSET/player/animations/breathing-idle/south/frame_003.png" id="5_l71n6"]
 [ext_resource type="Texture2D" uid="uid://ql6hoxj6rtja" path="res://ASSET/player/animations/jumping-1/east/frame_000.png" id="6_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://iauve1rsnbsb" path="res://ASSET/player/animations/fireball/east/frame_004.png" id="6_wqfne"]
 [ext_resource type="Texture2D" uid="uid://cnwe4ybsxg8g0" path="res://ASSET/player/animations/jumping-1/east/frame_001.png" id="7_ujl30"]
+[ext_resource type="Texture2D" uid="uid://jtc4u60qufgb" path="res://ASSET/player/animations/fireball/east/frame_005.png" id="7_wnwbv"]
 [ext_resource type="Texture2D" uid="uid://clg2ua6sg8d7" path="res://ASSET/player/animations/jumping-1/east/frame_002.png" id="8_31cv2"]
 [ext_resource type="Texture2D" uid="uid://bsfis3ywr6vne" path="res://ASSET/player/animations/jumping-1/east/frame_003.png" id="9_pf23h"]
 [ext_resource type="Texture2D" uid="uid://cwsea1sn25jff" path="res://ASSET/player/animations/jumping-1/east/frame_004.png" id="10_dt7fs"]
@@ -26,6 +32,52 @@ size = Vector2(19, 55)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i4ail"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ujl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_31cv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pf23h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dt7fs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wqfne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wnwbv")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_jc3p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_hax0n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_t4otl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_j2b1d")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 20.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_i4ail")
@@ -99,6 +151,12 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gl8cc"]
+size = Vector2(17, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
+size = Vector2(28, 48)
+
 [node name="player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_60mlk")
 
@@ -107,9 +165,26 @@ position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_60mlk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -1)
+position = Vector2(0, 1)
 scale = Vector2(0.96875, 1.09375)
 sprite_frames = SubResource("SpriteFrames_i4ail")
-animation = &"idle"
+animation = &"dash"
+frame_progress = 0.6004288
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_gl8cc")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(9, -5)
+shape = SubResource("RectangleShape2D_487ah")
+
+[node name="IFrameTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
