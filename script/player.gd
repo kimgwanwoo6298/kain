@@ -223,3 +223,19 @@ func _on_animated_sprite_2d_animation_finished():
 		hitbox.monitoring = false # Hitbox 비활성화
 		hitbox.visible = false    # (디버깅용)
 		change_state(State.IDLE) # 대기 상태로 변경
+
+
+# 'Hitbox'의 area_entered 시그널에 연결된 함수
+func _on_hitbox_area_entered(area):
+	# B님의 Hurtbox가 "enemy_hurtbox" 그룹에 속해있다고 가정
+	# (이 그룹명은 B님과 확인해 보세요)
+	if area.is_in_group("enemy_hurtbox"):
+
+		# 미션에서 'body.take_damage(1)'을 호출하라고 했지만,
+		# area_entered는 Area2D를 반환하므로 area의 'owner'(보스 본체)를 호출해야 합니다.
+		if area.owner and area.owner.has_method("take_damage"):
+			area.owner.take_damage(1)
+
+		# 만약 B님의 Hurtbox 자체가 take_damage 함수를 가지고 있다면
+		# elif area.has_method("take_damage"):
+		#	area.take_damage(1)

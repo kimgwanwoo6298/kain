@@ -179,7 +179,7 @@ frame_progress = 0.6004288
 position = Vector2(0.5, -0.5)
 shape = SubResource("RectangleShape2D_gl8cc")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." groups=["player_hitbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 position = Vector2(9, -5)
@@ -188,3 +188,5 @@ shape = SubResource("RectangleShape2D_487ah")
 [node name="IFrameTimer" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
