@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bojerxydpnvgh"]
 
-[ext_resource type="PackedScene" path="res://MAP1/Map.tscn" id="1_kxaba"]
+[ext_resource type="PackedScene" uid="uid://bmvumvey10mvj" path="res://MAP1/Map.tscn" id="1_kxaba"]
 
 [node name="Node2D" type="Node2D"]
 
