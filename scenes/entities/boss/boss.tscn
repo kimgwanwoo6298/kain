@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://dpr1qlr3woys2"]
+[gd_scene load_steps=50 format=3 uid="uid://dpr1qlr3woys2"]
 
 [ext_resource type="Script" uid="uid://ccujd0liaj1qq" path="res://script/boss.gd" id="1_neq0i"]
 [ext_resource type="Texture2D" uid="uid://besxcuh6tkpdc" path="res://ASSET/boss/Dead_anin.png" id="2_jncid"]
@@ -338,6 +338,9 @@ size = Vector2(851, 343.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jncid"]
 size = Vector2(51.5, 52.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wkk0s"]
+size = Vector2(33, 39)
+
 [node name="boss" type="Node2D"]
 scale = Vector2(2, 2)
 script = ExtResource("1_neq0i")
@@ -353,9 +356,9 @@ position = Vector2(12.5, -11.25)
 shape = SubResource("RectangleShape2D_neq0i")
 debug_color = Color(1, 1, 1, 0.41960785)
 
-[node name="MeleeHitbox" type="Area2D" parent="."]
+[node name="MeleeAttackBox" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttackBox"]
 position = Vector2(17.25, 0.75)
 shape = SubResource("RectangleShape2D_jncid")
 disabled = true
@@ -372,3 +375,12 @@ one_shot = true
 [node name="TeleportDelayTimer" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(1.5, 6.5)
+shape = SubResource("RectangleShape2D_wkk0s")
+
+[connection signal="body_entered" from="MeleeAttackBox" to="." method="_on_melee_attack_box_body_entered"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

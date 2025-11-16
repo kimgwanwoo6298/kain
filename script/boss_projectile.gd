@@ -9,12 +9,15 @@ func _ready():
 	body_entered.connect(_on_body_entered)
 
 
-# 'body' (물리 객체, 예: 플레이어)와 부딪혔을 때
+# [★수정] 발사체가 A님과 닿았을 때
 func _on_body_entered(body):
 	if body.is_in_group("player"):
-		# (나중에 A님이 player.gd에 take_damage() 함수를 만들면 여기서 호출)
-		# body.take_damage(1) 
+		# A님이 만든 'take_damage' 함수를 호출
+		body.take_damage(1) 
 		print("Player Hit by Projectile!")
+
+	# 플레이어에 닿으면 즉시 사라짐 (벽에 닿게 하려면 수정 필요)
+	queue_free()
 	
 	# 플레이어든 벽이든, 뭐든 닿으면 즉시 사라짐
 	queue_free()
