@@ -1,8 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://wmdynw2iu81y"]
+[gd_scene load_steps=3 format=3 uid="uid://wmdynw2iu81y"]
 
 [ext_resource type="PackedScene" uid="uid://map" path="res://scenes/MAP2/Map.tscn" id="1_m0okn"]
+[ext_resource type="PackedScene" uid="uid://qb00tedjgo81" path="res://scenes/player.tscn" id="2_jji5p"]
 
 [node name="Node2D" type="Node2D"]
 
 [node name="map" parent="." instance=ExtResource("1_m0okn")]
 position = Vector2(1, 47)
+
+[node name="player" parent="." instance=ExtResource("2_jji5p")]
+position = Vector2(915, 359)
