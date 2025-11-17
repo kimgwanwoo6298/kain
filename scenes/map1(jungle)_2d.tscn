@@ -9,4 +9,4 @@
 position = Vector2(-389, -242)
 
 [node name="player" parent="." instance=ExtResource("2_ux3yw")]
-position = Vector2(1168, 433)
+position = Vector2(-58, 384)
