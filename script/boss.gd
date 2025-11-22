@@ -220,15 +220,17 @@ func _on_hitbox_area_entered(area):
 		# 보스가 맞아야 한다면 여기서 take_damage(1) 호출 (지금은 player.gd 수정 전이라 주석 처리 추천)
 		# take_damage(1)
 
-# [2] 보스 몸(Hitbox)에 플레이어 몸(Body)이 닿았을 때 (플레이어 체력 깎기)
+# [2] 보스 몸(Hitbox)에 플레이어 몸이 닿았을 때
 func _on_hitbox_body_entered(body):
 	if body.is_in_group("player"):
 		if body.has_method("take_damage"):
-			print("Boss Body Hit Player! (Contact Damage)")
-			body.take_damage(1) 
+			print("Boss Body Hit Player!")
+			# [★수정] global_position 추가 (플레이어가 보스 반대편으로 밀려나게 함)
+			body.take_damage(1, global_position) 
 
 # [3] 보스의 공격(MeleeAttackBox)이 닿았을 때
 func _on_melee_attack_box_body_entered(body):
 	if body.is_in_group("player"):
 		if body.has_method("take_damage"):
-			body.take_damage(1)
+			# [★수정] global_position 추가
+			body.take_damage(1, global_position)
