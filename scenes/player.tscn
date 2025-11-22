@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://qb00tedjgo81"]
+[gd_scene load_steps=36 format=3 uid="uid://qb00tedjgo81"]
 
 [ext_resource type="Script" uid="uid://dn6uq5da7binv" path="res://script/player.gd" id="1_60mlk"]
 [ext_resource type="Texture2D" uid="uid://7kr0kpndqrfn" path="res://ASSET/player/animations/breathing-idle/south/frame_000.png" id="2_i4ail"]
@@ -9,23 +9,28 @@
 [ext_resource type="Texture2D" uid="uid://ddj842j6ojull" path="res://ASSET/player/animations/fireball/east/frame_002.png" id="4_pf23h"]
 [ext_resource type="Texture2D" uid="uid://51kwma7r60d3" path="res://ASSET/player/animations/fireball/east/frame_003.png" id="5_dt7fs"]
 [ext_resource type="Texture2D" uid="uid://5majkhx85bqe" path="res://ASSET/player/animations/breathing-idle/south/frame_003.png" id="5_l71n6"]
-[ext_resource type="Texture2D" uid="uid://ql6hoxj6rtja" path="res://ASSET/player/animations/jumping-1/east/frame_000.png" id="6_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://iauve1rsnbsb" path="res://ASSET/player/animations/fireball/east/frame_004.png" id="6_wqfne"]
-[ext_resource type="Texture2D" uid="uid://cnwe4ybsxg8g0" path="res://ASSET/player/animations/jumping-1/east/frame_001.png" id="7_ujl30"]
 [ext_resource type="Texture2D" uid="uid://jtc4u60qufgb" path="res://ASSET/player/animations/fireball/east/frame_005.png" id="7_wnwbv"]
-[ext_resource type="Texture2D" uid="uid://clg2ua6sg8d7" path="res://ASSET/player/animations/jumping-1/east/frame_002.png" id="8_31cv2"]
-[ext_resource type="Texture2D" uid="uid://bsfis3ywr6vne" path="res://ASSET/player/animations/jumping-1/east/frame_003.png" id="9_pf23h"]
-[ext_resource type="Texture2D" uid="uid://cwsea1sn25jff" path="res://ASSET/player/animations/jumping-1/east/frame_004.png" id="10_dt7fs"]
-[ext_resource type="Texture2D" uid="uid://cen1rfd6xhdt2" path="res://ASSET/player/animations/jumping-1/east/frame_005.png" id="11_wqfne"]
-[ext_resource type="Texture2D" uid="uid://20vo0x0jomfi" path="res://ASSET/player/animations/jumping-1/east/frame_006.png" id="12_wnwbv"]
-[ext_resource type="Texture2D" uid="uid://cfgliw0morenb" path="res://ASSET/player/animations/jumping-1/east/frame_007.png" id="13_gl8cc"]
-[ext_resource type="Texture2D" uid="uid://7v107nidepwt" path="res://ASSET/player/animations/jumping-1/east/frame_008.png" id="14_487ah"]
 [ext_resource type="Texture2D" uid="uid://vfbc0mco3qlt" path="res://ASSET/player/animations/running-6-frames/east/frame_000.png" id="15_md1ol"]
 [ext_resource type="Texture2D" uid="uid://dhjm3gl6eld75" path="res://ASSET/player/animations/running-6-frames/east/frame_001.png" id="16_bj30b"]
 [ext_resource type="Texture2D" uid="uid://bk7ljswk3ugdb" path="res://ASSET/player/animations/running-6-frames/east/frame_002.png" id="17_jc3p3"]
 [ext_resource type="Texture2D" uid="uid://bcqom8qhcogdk" path="res://ASSET/player/animations/running-6-frames/east/frame_003.png" id="18_hax0n"]
+[ext_resource type="Texture2D" uid="uid://dyn3afpinofjn" path="res://ASSET/player/animations/running-jump/east/frame_000.png" id="18_wnwbv"]
+[ext_resource type="Texture2D" uid="uid://bv0w7virycct2" path="res://ASSET/player/animations/running-jump/east/frame_001.png" id="19_gl8cc"]
 [ext_resource type="Texture2D" uid="uid://6ipuwg65jrfv" path="res://ASSET/player/animations/running-6-frames/east/frame_004.png" id="19_t4otl"]
+[ext_resource type="Texture2D" uid="uid://df6mhh4el553w" path="res://ASSET/player/animations/running-jump/east/frame_002.png" id="20_487ah"]
 [ext_resource type="Texture2D" uid="uid://b0tn5obr6hfye" path="res://ASSET/player/animations/running-6-frames/east/frame_005.png" id="20_j2b1d"]
+[ext_resource type="Texture2D" uid="uid://ds4npr738stxr" path="res://ASSET/player/animations/running-jump/east/frame_003.png" id="21_md1ol"]
+[ext_resource type="Texture2D" uid="uid://cv5g3riku5a7l" path="res://ASSET/player/animations/running-jump/east/frame_004.png" id="22_bj30b"]
+[ext_resource type="Texture2D" uid="uid://2vdey5a67d6u" path="res://ASSET/player/animations/running-jump/east/frame_005.png" id="23_jc3p3"]
+[ext_resource type="Texture2D" uid="uid://bokb5bsh4wlqp" path="res://ASSET/player/animations/running-jump/east/frame_006.png" id="24_hax0n"]
+[ext_resource type="Texture2D" uid="uid://dco8pfqjvx2th" path="res://ASSET/player/animations/running-jump/east/frame_007.png" id="25_t4otl"]
+[ext_resource type="Texture2D" uid="uid://d3rhhdajx8jr" path="res://ASSET/player/animations/running-slide/east/frame_000.png" id="27_gl8cc"]
+[ext_resource type="Texture2D" uid="uid://6kucxrrrasea" path="res://ASSET/player/animations/running-slide/east/frame_001.png" id="28_487ah"]
+[ext_resource type="Texture2D" uid="uid://56ycpfrsol7j" path="res://ASSET/player/animations/running-slide/east/frame_002.png" id="29_md1ol"]
+[ext_resource type="Texture2D" uid="uid://dmrcmeomqfpo6" path="res://ASSET/player/animations/running-slide/east/frame_003.png" id="30_bj30b"]
+[ext_resource type="Texture2D" uid="uid://clewis06yxe6j" path="res://ASSET/player/animations/running-slide/east/frame_004.png" id="31_jc3p3"]
+[ext_resource type="Texture2D" uid="uid://3n6rs41krr" path="res://ASSET/player/animations/running-slide/east/frame_005.png" id="32_hax0n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_60mlk"]
 size = Vector2(19, 55)
@@ -97,31 +102,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("6_ke2ow")
+"texture": ExtResource("18_wnwbv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_ujl30")
+"texture": ExtResource("19_gl8cc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_31cv2")
+"texture": ExtResource("20_487ah")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_pf23h")
+"texture": ExtResource("21_md1ol")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_dt7fs")
+"texture": ExtResource("22_bj30b")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_wqfne")
+"texture": ExtResource("23_jc3p3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_wnwbv")
+"texture": ExtResource("24_hax0n")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_gl8cc")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_487ah")
+"texture": ExtResource("25_t4otl")
 }],
 "loop": false,
 "name": &"jump",
@@ -149,6 +151,29 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_gl8cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_487ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_jc3p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_hax0n")
+}],
+"loop": false,
+"name": &"sliding",
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gl8cc"]
@@ -168,8 +193,7 @@ shape = SubResource("RectangleShape2D_60mlk")
 position = Vector2(0, 1)
 scale = Vector2(0.96875, 1.09375)
 sprite_frames = SubResource("SpriteFrames_i4ail")
-animation = &"dash"
-frame_progress = 0.6004288
+animation = &"jump"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 

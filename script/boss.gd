@@ -1,4 +1,4 @@
-# Boss.gd (최종 AI - 'chasing_state' Nil 버그 수정)
+# Boss.gd (오류 수정 완료)
 extends Node2D
 
 const BOSS_PROJECTILE = preload("res://scenes/entities/boss/boss_projectile.tscn")
@@ -15,9 +15,7 @@ enum State {
 var current_state = State.IDLE
 var player_ref = null
 
-# [★이름 수정] (B님이 1단계에서 이름을 바꾼 '때리는' 노드)
 @onready var melee_attack_box = $MeleeAttackBox 
-# (B님이 '맞는' 노드를 Hitbox라고 만드셨기에, 그 이름을 사용합니다)
 @onready var hitbox = $Hitbox 
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var detection_range = $DetectionRange
@@ -31,6 +29,15 @@ func _ready():
 	teleport_delay_timer.timeout.connect(_on_teleport_delay_timer_timeout)
 	detection_range.body_entered.connect(_on_detection_range_body_entered)
 	detection_range.body_exited.connect(_on_detection_range_body_exited)
+	
+	# [중요] 보스 몸(Hitbox)이 플레이어의 '몸(Layer 1)'을 감지하도록 강제 설정
+	hitbox.collision_mask = hitbox.collision_mask | 1 
+	
+	# [필수] 몸통 박치기 신호 연결 (이건 에디터에 연결 안 되어 있으므로 코드로 연결)
+	if not hitbox.body_entered.is_connected(_on_hitbox_body_entered):
+		hitbox.body_entered.connect(_on_hitbox_body_entered)
+	
+	# (삭제함) area_entered는 이미 에디터에서 연결되어 있어서 삭제했습니다.
 	
 	animated_sprite.animation_finished.connect(_on_animated_sprite_animation_finished)
 	animated_sprite.play("idle")
@@ -65,27 +72,19 @@ func _process(_delta):
 		State.DIE:
 			pass
 
-# --- [★핵심 Nil 버그 수정] ---
 func chasing_state(_delta):
-	# 1. '안전 확인': 추적할 플레이어가 '존재'하는지 확인
 	if player_ref == null:
-		# 플레이어가 없으면 (콤보 도중 나갔으면) 추적할 수 없으므로, 즉시 IDLE(대기) 상태로 돌아감
 		change_state(State.IDLE)
-		return # (이하 코드를 실행하지 않음)
-		
-	# 2. (플레이어가 null이 아닐 때만 이 코드가 실행됨)
+		return 
 	global_position = global_position.move_toward(player_ref.global_position, speed * _delta)
 
 func reposition_state(_delta):
 	if player_ref == null: 
-		# 회피 도중 플레이어가 나가면, 그냥 '대기' 상태로
 		change_state(State.IDLE)
 		return
 	var direction_to_player = global_position.direction_to(player_ref.global_position)
 	global_position -= direction_to_player * reposition_speed * _delta
 
-
-# --- 상태 변경 함수 (AI의 '뇌') ---
 func change_state(new_state):
 	if (current_state == State.DIE and new_state != State.DIE) or current_state == new_state:
 		return
@@ -106,7 +105,7 @@ func change_state(new_state):
 			ranged_attack_timer.stop()
 			stance_timer.stop()
 		State.CHASING:
-			animated_sprite.play("idle") # ('walk' 애니메이션)
+			animated_sprite.play("idle") 
 		State.RANGED_ATTACK:
 			spawn_projectile()
 			teleport_delay_timer.start()
@@ -116,11 +115,9 @@ func change_state(new_state):
 			animated_sprite.play("teleport")
 			teleport_delay_timer.start()
 		State.TELEPORT_ATTACK:
-			# [★안전 확인] (플레이어가 텔포 도중 나갔을 수 있음)
 			if player_ref == null:
 				change_state(State.IDLE)
 				return
-				
 			var player_facing = 1.0
 			if player_ref.get_node("AnimatedSprite2D").flip_h == true:
 				player_facing = -1.0
@@ -137,7 +134,7 @@ func change_state(new_state):
 			animated_sprite.play("attack_melee")
 			$MeleeAttackBox/CollisionShape2D.disabled = false 
 		State.REPOSITION:
-			animated_sprite.play("idle") # ('walk' 애니메이션)
+			animated_sprite.play("idle")
 			teleport_delay_timer.start()
 		State.HIT:
 			animated_sprite.play("hit")
@@ -150,14 +147,10 @@ func change_state(new_state):
 			stance_timer.stop()
 			teleport_delay_timer.stop()
 
-
-# --- 발사체 생성 함수 ---
 func spawn_projectile():
 	if player_ref == null: return
 	var projectile = BOSS_PROJECTILE.instantiate()
-	if projectile == null:
-		print("ERROR: 발사체 씬(BOSS_PROJECTILE) 경로가 잘못되었습니다!")
-		return
+	if projectile == null: return
 	var direction = Vector2.RIGHT 
 	var spawn_offset = Vector2(60, 0)
 	if animated_sprite.flip_h == true:
@@ -166,10 +159,6 @@ func spawn_projectile():
 	var spawn_position = global_position + spawn_offset
 	projectile.setup(spawn_position, direction) 
 	get_parent().add_child(projectile)
-	print("Fire Ranged Attack! (Soul Scythe)")
-
-
-# --- ★★★ 핵심 AI 로직 (시그널) ★★★ ---
 
 func _on_ranged_attack_timer_timeout():
 	if current_state == State.CHASING:
@@ -186,31 +175,25 @@ func _on_teleport_delay_timer_timeout():
 	elif current_state == State.RANGED_ATTACK:
 		change_state(State.CHASING)
 	elif current_state == State.REPOSITION:
-		# 콤보 끝! '추적' 복귀 및 '모든' 타이머 재시작!
 		change_state(State.CHASING)
 		ranged_attack_timer.start()
 		stance_timer.start()
 
 func _on_animated_sprite_animation_finished():
 	var current_anim = animated_sprite.animation
-	
 	if current_anim == "attack_melee":
 		if current_state == State.TELEPORT_ATTACK:
 			change_state(State.DEFEND)
 		elif current_state == State.DEFEND:
-			change_state(State.REPOSITION) # '방어기' -> '뒤로 물러나기'
-	elif current_anim == "teleport":
-		pass
+			change_state(State.REPOSITION)
 	elif current_anim == "hit":
 		change_state(State.CHASING)
 	elif current_anim == "die":
 		queue_free()
 
-# --- (Area2D 시그널 함수들) ---
 func _on_detection_range_body_entered(body):
 	if body.is_in_group("player"):
 		player_ref = body
-		# 플레이어 발견! '추적' 시작 및 모든 타이머 '시작'
 		change_state(State.CHASING)
 		ranged_attack_timer.start()
 		stance_timer.start()
@@ -220,8 +203,6 @@ func _on_detection_range_body_exited(body):
 		player_ref = null
 		change_state(State.IDLE)
 
-
-# --- 피격/죽음 함수 ---
 func take_damage(amount):
 	if current_state == State.DIE or current_state == State.HIT:
 		return
@@ -232,7 +213,22 @@ func take_damage(amount):
 	else:
 		change_state(State.HIT)
 
-# [★이름 수정] (B님이 'Hitbox' 노드에 'area_entered' 시그널을 연결했다고 가정)
+# [1] 보스가 플레이어의 '공격(Area)'을 맞았을 때 (데미지 처리 확인용)
 func _on_hitbox_area_entered(area):
 	if area.is_in_group("player_hitbox"):
-		take_damage(1)
+		print("Boss hit by player attack!")
+		# 보스가 맞아야 한다면 여기서 take_damage(1) 호출 (지금은 player.gd 수정 전이라 주석 처리 추천)
+		# take_damage(1)
+
+# [2] 보스 몸(Hitbox)에 플레이어 몸(Body)이 닿았을 때 (플레이어 체력 깎기)
+func _on_hitbox_body_entered(body):
+	if body.is_in_group("player"):
+		if body.has_method("take_damage"):
+			print("Boss Body Hit Player! (Contact Damage)")
+			body.take_damage(1) 
+
+# [3] 보스의 공격(MeleeAttackBox)이 닿았을 때
+func _on_melee_attack_box_body_entered(body):
+	if body.is_in_group("player"):
+		if body.has_method("take_damage"):
+			body.take_damage(1)
