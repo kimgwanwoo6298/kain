@@ -1,7 +1,9 @@
-[gd_scene load_steps=50 format=3 uid="uid://dpr1qlr3woys2"]
+[gd_scene load_steps=52 format=3 uid="uid://dpr1qlr3woys2"]
 
 [ext_resource type="Script" uid="uid://ccujd0liaj1qq" path="res://script/boss.gd" id="1_neq0i"]
 [ext_resource type="Texture2D" uid="uid://besxcuh6tkpdc" path="res://ASSET/boss/Dead_anin.png" id="2_jncid"]
+[ext_resource type="PackedScene" uid="uid://bp48rbpq0gf6y" path="res://scenes/boss_hud.tscn" id="3_e47fp"]
+[ext_resource type="Script" uid="uid://dqx80i2bcqd3u" path="res://script/health_bar.gd" id="4_lk3e5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qnbj4"]
 atlas = ExtResource("2_jncid")
@@ -341,7 +343,7 @@ size = Vector2(51.5, 52.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkk0s"]
 size = Vector2(33, 39)
 
-[node name="boss" type="Node2D"]
+[node name="boss" type="Node2D" groups=["boss"]]
 scale = Vector2(2, 2)
 script = ExtResource("1_neq0i")
 
@@ -382,5 +384,17 @@ one_shot = true
 position = Vector2(1.5, 6.5)
 shape = SubResource("RectangleShape2D_wkk0s")
 
+[node name="BossHUD" parent="." instance=ExtResource("3_e47fp")]
+offset_left = -43.0
+offset_top = -34.5
+offset_right = -43.0
+offset_bottom = -34.5
+
+[node name="HealthBar" parent="BossHUD" index="0" node_paths=PackedStringArray("boss_node")]
+script = ExtResource("4_lk3e5")
+boss_node = NodePath("../..")
+
 [connection signal="body_entered" from="MeleeAttackBox" to="." method="_on_melee_attack_box_body_entered"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+
+[editable path="BossHUD"]

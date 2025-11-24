@@ -147,20 +147,34 @@ func _on_animated_sprite_2d_animation_finished():
 func _on_i_frame_timer_timeout():
 	hurtbox.monitoring = true
 
-# [★수정] 넉백 적용 함수
-func take_damage(amount, source_pos = null):
+# Player.gd 의 기존 take_damage 함수를 지우고 이걸로 바꾸세요
+
+# [★수정] 세 번째 재료(do_knockback)를 추가했습니다. 기본값은 true(넉백 있음)입니다.
+func take_damage(_amount, source_pos = null, do_knockback = true):
 	if not hurtbox.monitoring: return
-	print("플레이어 피격! 넉백(Force: ", knockback_force, ")")
 	
+	# 데미지 입었으니 무적 시간(I-Frame)은 무조건 발동
+	hurtbox.set_deferred("monitoring", false)
+	i_frame_timer.start()
+	
+	# [★추가] 넉백을 원하지 않는 경우 (예: 보스 몸통 박치기)
+	if do_knockback == false:
+		print("슈퍼아머 발동! (데미지는 입지만 밀리지 않음)")
+		# 빨갛게 깜빡이는 효과만 주고 끝냄 (상태 변경 X -> 공격 계속 가능)
+		var tween = create_tween()
+		tween.tween_property(animated_sprite, "modulate", Color.RED, 0.1)
+		tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.1)
+		return # 여기서 함수 종료! (아래 넉백 코드는 실행 안 됨)
+
+	# --- 아래는 기존 넉백 로직 (강한 공격 맞았을 때) ---
+	print("플레이어 피격! 넉백(Force: ", knockback_force, ")")
 	change_state(State.HIT)
 	
 	if source_pos != null:
-		# 적의 위치가 있으면 반대 방향으로 밀려남
 		var knockback_dir = (global_position - source_pos).normalized()
 		velocity.x = knockback_dir.x * knockback_force
-		velocity.y = 0 # 수직 점프 없음
+		velocity.y = 0 
 	else:
-		# 위치 정보 없으면 보는 반대 방향으로 밀려남
 		var dir = 1 if animated_sprite.flip_h else -1
 		velocity.x = dir * knockback_force
 		velocity.y = 0

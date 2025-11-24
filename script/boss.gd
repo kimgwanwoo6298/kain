@@ -1,7 +1,10 @@
-# Boss.gd (오류 수정 완료)
+# Boss.gd (최종본: 슈퍼아머 + 체력바 + 패턴 재시작 기능 통합)
 extends Node2D
 
 const BOSS_PROJECTILE = preload("res://scenes/entities/boss/boss_projectile.tscn")
+
+# UI에 체력 변경을 알리는 신호
+signal health_changed(current_value, max_value)
 
 enum State {
 	IDLE, CHASING, RANGED_ATTACK, TELEPORT_IN, TELEPORT_ATTACK, DEFEND, REPOSITION,
@@ -10,7 +13,14 @@ enum State {
 
 @export var speed: float = 50.0
 @export var reposition_speed: float = 80.0
-@export var hp: int = 10
+
+# [체력 설정]
+@export var max_hp: int = 50 
+var current_hp: int = 0
+
+# [★추가] 슈퍼아머 설정 (몇 대 맞아야 경직되는지)
+@export var max_poise: int = 3 
+var current_poise: int = 0
 
 var current_state = State.IDLE
 var player_ref = null
@@ -24,20 +34,20 @@ var player_ref = null
 @onready var teleport_delay_timer = $TeleportDelayTimer
 
 func _ready():
+	# 체력 및 슈퍼아머 초기화
+	current_hp = max_hp
+	current_poise = max_poise
+	
 	ranged_attack_timer.timeout.connect(_on_ranged_attack_timer_timeout)
 	stance_timer.timeout.connect(_on_stance_timer_timeout)
 	teleport_delay_timer.timeout.connect(_on_teleport_delay_timer_timeout)
 	detection_range.body_entered.connect(_on_detection_range_body_entered)
 	detection_range.body_exited.connect(_on_detection_range_body_exited)
 	
-	# [중요] 보스 몸(Hitbox)이 플레이어의 '몸(Layer 1)'을 감지하도록 강제 설정
+	# 충돌 마스크 설정 및 신호 연결
 	hitbox.collision_mask = hitbox.collision_mask | 1 
-	
-	# [필수] 몸통 박치기 신호 연결 (이건 에디터에 연결 안 되어 있으므로 코드로 연결)
 	if not hitbox.body_entered.is_connected(_on_hitbox_body_entered):
 		hitbox.body_entered.connect(_on_hitbox_body_entered)
-	
-	# (삭제함) area_entered는 이미 에디터에서 연결되어 있어서 삭제했습니다.
 	
 	animated_sprite.animation_finished.connect(_on_animated_sprite_animation_finished)
 	animated_sprite.play("idle")
@@ -53,24 +63,15 @@ func _process(_delta):
 				animated_sprite.flip_h = false
 
 	match current_state:
-		State.IDLE:
-			pass
-		State.CHASING:
-			chasing_state(_delta)
-		State.RANGED_ATTACK:
-			pass
-		State.TELEPORT_IN:
-			pass
-		State.TELEPORT_ATTACK:
-			pass
-		State.DEFEND:
-			pass
-		State.REPOSITION:
-			reposition_state(_delta)
-		State.HIT:
-			pass
-		State.DIE:
-			pass
+		State.IDLE: pass
+		State.CHASING: chasing_state(_delta)
+		State.RANGED_ATTACK: pass
+		State.TELEPORT_IN: pass
+		State.TELEPORT_ATTACK: pass
+		State.DEFEND: pass
+		State.REPOSITION: reposition_state(_delta)
+		State.HIT: pass
+		State.DIE: pass
 
 func chasing_state(_delta):
 	if player_ref == null:
@@ -90,12 +91,9 @@ func change_state(new_state):
 		return
 	
 	match current_state:
-		State.TELEPORT_ATTACK:
-			$MeleeAttackBox/CollisionShape2D.disabled = true 
-		State.DEFEND:
-			$MeleeAttackBox/CollisionShape2D.disabled = true 
-		State.REPOSITION:
-			teleport_delay_timer.stop()
+		State.TELEPORT_ATTACK: $MeleeAttackBox/CollisionShape2D.disabled = true 
+		State.DEFEND: $MeleeAttackBox/CollisionShape2D.disabled = true 
+		State.REPOSITION: teleport_delay_timer.stop()
 
 	current_state = new_state
 	
@@ -104,8 +102,14 @@ func change_state(new_state):
 			animated_sprite.play("idle")
 			ranged_attack_timer.stop()
 			stance_timer.stop()
+			
 		State.CHASING:
-			animated_sprite.play("idle") 
+			animated_sprite.play("idle")
+			# [중요] 상태 복귀 시 꺼진 타이머 다시 켜기
+			if player_ref != null:
+				if ranged_attack_timer.is_stopped(): ranged_attack_timer.start()
+				if stance_timer.is_stopped(): stance_timer.start()
+					
 		State.RANGED_ATTACK:
 			spawn_projectile()
 			teleport_delay_timer.start()
@@ -138,6 +142,7 @@ func change_state(new_state):
 			teleport_delay_timer.start()
 		State.HIT:
 			animated_sprite.play("hit")
+			# 맞을 때는 패턴 타이머 일시 정지
 			ranged_attack_timer.stop()
 			stance_timer.stop()
 			teleport_delay_timer.stop()
@@ -146,6 +151,7 @@ func change_state(new_state):
 			ranged_attack_timer.stop()
 			stance_timer.stop()
 			teleport_delay_timer.stop()
+			hitbox.set_deferred("monitorable", false)
 
 func spawn_projectile():
 	if player_ref == null: return
@@ -176,8 +182,8 @@ func _on_teleport_delay_timer_timeout():
 		change_state(State.CHASING)
 	elif current_state == State.REPOSITION:
 		change_state(State.CHASING)
-		ranged_attack_timer.start()
-		stance_timer.start()
+		if ranged_attack_timer.is_stopped(): ranged_attack_timer.start()
+		if stance_timer.is_stopped(): stance_timer.start()
 
 func _on_animated_sprite_animation_finished():
 	var current_anim = animated_sprite.animation
@@ -203,34 +209,55 @@ func _on_detection_range_body_exited(body):
 		player_ref = null
 		change_state(State.IDLE)
 
-func take_damage(amount):
-	if current_state == State.DIE or current_state == State.HIT:
-		return
-	hp -= amount
-	print("Boss HP: ", hp)
-	if hp <= 0:
+# [★수정] 슈퍼아머 로직이 적용된 take_damage
+func take_damage(amount, _source_pos = null):
+	if current_state == State.DIE: return
+	
+	# 1. 체력 감소 및 UI 갱신
+	current_hp -= amount
+	health_changed.emit(current_hp, max_hp)
+	
+	# 2. 사망 처리
+	if current_hp <= 0:
 		change_state(State.DIE)
-	else:
+		return
+
+	# 3. 슈퍼아머(Poise) 체크
+	current_poise -= 1
+	
+	if current_poise <= 0:
+		# 저항력이 다 깎이면 비로소 경직(HIT) 발생
+		print("보스 경직 발생!")
 		change_state(State.HIT)
+		current_poise = max_poise # 저항력 리필
+	else:
+		# 아직 버틸 수 있으면 빨갛게 번쩍이기만 함 (행동 유지)
+		print("보스 슈퍼아머! 남은 저항력: ", current_poise)
+		var tween = create_tween()
+		# 강렬한 빨간색(R:3)으로 번쩍임
+		tween.tween_property(animated_sprite, "modulate", Color(3, 0.5, 0.5), 0.1)
+		tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.1)
 
-# [1] 보스가 플레이어의 '공격(Area)'을 맞았을 때 (데미지 처리 확인용)
-func _on_hitbox_area_entered(area):
-	if area.is_in_group("player_hitbox"):
-		print("Boss hit by player attack!")
-		# 보스가 맞아야 한다면 여기서 take_damage(1) 호출 (지금은 player.gd 수정 전이라 주석 처리 추천)
-		# take_damage(1)
-
-# [2] 보스 몸(Hitbox)에 플레이어 몸이 닿았을 때
 func _on_hitbox_body_entered(body):
 	if body.is_in_group("player"):
 		if body.has_method("take_damage"):
-			print("Boss Body Hit Player!")
-			# [★수정] global_position 추가 (플레이어가 보스 반대편으로 밀려나게 함)
-			body.take_damage(1, global_position) 
+			# [중요] 몸통 박치기 시 플레이어가 넉백되지 않도록 false 전달
+			body.take_damage(1, global_position, false) 
 
-# [3] 보스의 공격(MeleeAttackBox)이 닿았을 때
+# Boss.gd 의 _on_melee_attack_box_body_entered 함수
+
 func _on_melee_attack_box_body_entered(body):
+	# [디버깅 1] 뭐라도 닿았는지 확인
+	print("공격 범위에 닿은 물체: ", body.name) 
+	
 	if body.is_in_group("player"):
+		# [디버깅 2] 플레이어 인식 성공
+		print(" >> 플레이어 인식됨! 데미지 시도")
+		
 		if body.has_method("take_damage"):
-			# [★수정] global_position 추가
 			body.take_damage(1, global_position)
+		else:
+			print(" >> 주의: 플레이어에게 take_damage 함수가 없음")
+# 에러 방지용 빈 함수
+func _on_hitbox_area_entered(_area):
+	pass

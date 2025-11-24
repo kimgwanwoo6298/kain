@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp48rbpq0gf6y"]
+
+[ext_resource type="Texture2D" uid="uid://brxch43n0ju3y" path="res://ASSET/boss/HUD_Boss.png" id="1_ttadc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dwvp"]
+atlas = ExtResource("1_ttadc")
+region = Rect2(3.0627232, 19.0606, 73.90853, 1.9025517)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etuub"]
+atlas = ExtResource("1_ttadc")
+region = Rect2(-0.019241333, 6.8730745, 79.93631, 17.225292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkicr"]
+atlas = ExtResource("1_ttadc")
+region = Rect2(2.9757705, 26.986383, 74.04081, 2.0336876)
+
+[node name="BossHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="HealthBar" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -19.0
+offset_right = 81.0
+offset_bottom = 21.0
+max_value = 50.0
+value = 50.0
+texture_under = SubResource("AtlasTexture_0dwvp")
+texture_over = SubResource("AtlasTexture_etuub")
+texture_progress = SubResource("AtlasTexture_dkicr")
+texture_progress_offset = Vector2(3, 12.3)

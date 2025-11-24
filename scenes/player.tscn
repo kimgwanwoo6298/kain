@@ -207,7 +207,7 @@ size = Vector2(17, 53)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
 size = Vector2(28, 48)
 
-[node name="player" type="CharacterBody2D" groups=["player"]]
+[node name="player" type="CharacterBody2D" groups=["player", "player_hitbox"]]
 script = ExtResource("1_60mlk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
