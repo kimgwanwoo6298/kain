@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://qb00tedjgo81"]
+[gd_scene load_steps=42 format=3 uid="uid://qb00tedjgo81"]
 
 [ext_resource type="Script" uid="uid://dn6uq5da7binv" path="res://script/player.gd" id="1_60mlk"]
 [ext_resource type="Texture2D" uid="uid://7kr0kpndqrfn" path="res://ASSET/player/animations/breathing-idle/south/frame_000.png" id="2_i4ail"]
@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://dmrcmeomqfpo6" path="res://ASSET/player/animations/running-slide/east/frame_003.png" id="30_bj30b"]
 [ext_resource type="Texture2D" uid="uid://clewis06yxe6j" path="res://ASSET/player/animations/running-slide/east/frame_004.png" id="31_jc3p3"]
 [ext_resource type="Texture2D" uid="uid://3n6rs41krr" path="res://ASSET/player/animations/running-slide/east/frame_005.png" id="32_hax0n"]
+[ext_resource type="Texture2D" uid="uid://dgwrrdqptnjao" path="res://ASSET/player/health/health_full.png" id="37_hax0n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_60mlk"]
 size = Vector2(19, 55)
@@ -237,5 +238,60 @@ shape = SubResource("RectangleShape2D_487ah")
 [node name="IFrameTimer" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true
+
+[node name="HPhud" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HPhud"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0000305
+offset_top = -716.99994
+offset_right = 4807.0
+offset_bottom = -304.99994
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.1, 0.1)
+
+[node name="TextureRect" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect2" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect3" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect4" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect5" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect6" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect7" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect8" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect9" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
+
+[node name="TextureRect10" type="TextureRect" parent="HPhud/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("37_hax0n")
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
