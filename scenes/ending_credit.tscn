@@ -1,0 +1,177 @@
+[gd_scene load_steps=14 format=3 uid="uid://bu0peqbtcw2fg"]
+
+[ext_resource type="Script" uid="uid://qd66ba3qvddb" path="res://script/ending_credit.gd" id="1_ulasy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4bqg0"]
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_ulasy"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_aum02"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_w2pri"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_cv4tx"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_udy1h"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_w23j2"]
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_tmk6r"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_p7t0s"]
+font_size = 40
+
+[sub_resource type="Animation" id="Animation_ifg2l"]
+resource_name = "scroll"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8.1, 8.11),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(255, 719), Vector2(255, -726.2158), Vector2(255, -728)]
+}
+
+[sub_resource type="Animation" id="Animation_4bqg0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(255, 719)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mqlgx"]
+_data = {
+&"RESET": SubResource("Animation_4bqg0"),
+&"scroll": SubResource("Animation_ifg2l")
+}
+
+[node name="EndingCredit" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ulasy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0142752165, 0.014275218, 0.014275218, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -385.0
+offset_top = 719.0
+offset_right = 406.0
+offset_bottom = 1489.0093
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "         PROJECT KAIN"
+label_settings = SubResource("LabelSettings_4bqg0")
+
+[node name="Label17" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                                      -Created by-"
+label_settings = SubResource("LabelSettings_ulasy")
+
+[node name="Label18" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                                    TEAM - ㄱ돌이"
+label_settings = SubResource("LabelSettings_ulasy")
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                        Player programming - 김관우"
+label_settings = SubResource("LabelSettings_aum02")
+
+[node name="Label4" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label5" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                            AI programming - 김정혁"
+label_settings = SubResource("LabelSettings_w2pri")
+
+[node name="Label6" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label7" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                      System Programming - 소경현"
+label_settings = SubResource("LabelSettings_cv4tx")
+
+[node name="Label8" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label9" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Art Assets - Itch.io Free Assets, SpriteFusion, OpenGameArt, PixelLab"
+label_settings = SubResource("LabelSettings_udy1h")
+
+[node name="Label10" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label11" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                    Engine & Tools - Godot Engine 4.5, GitHub"
+label_settings = SubResource("LabelSettings_w23j2")
+
+[node name="Label12" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label13" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                            Special Thanks - Gemini"
+label_settings = SubResource("LabelSettings_tmk6r")
+
+[node name="Label14" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label15" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                 Thank You for Playing!"
+label_settings = SubResource("LabelSettings_p7t0s")
+
+[node name="Label16" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_mqlgx")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
