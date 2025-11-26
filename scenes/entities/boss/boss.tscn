@@ -335,7 +335,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_neq0i"]
-size = Vector2(851, 343.5)
+size = Vector2(680.5, 301)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jncid"]
 size = Vector2(51.5, 52.5)
@@ -354,7 +354,7 @@ animation = &"teleport"
 [node name="DetectionRange" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange"]
-position = Vector2(12.5, -11.25)
+position = Vector2(7, 0)
 shape = SubResource("RectangleShape2D_neq0i")
 debug_color = Color(1, 1, 1, 0.41960785)
 
