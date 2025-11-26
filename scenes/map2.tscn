@@ -4,9 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://qb00tedjgo81" path="res://scenes/player.tscn" id="2_jji5p"]
 
 [node name="Node2D" type="Node2D"]
+position = Vector2(0, 17)
 
 [node name="map" parent="." instance=ExtResource("1_m0okn")]
 position = Vector2(1, 47)
 
 [node name="player" parent="." instance=ExtResource("2_jji5p")]
-position = Vector2(368, 403)
+position = Vector2(214, 430)
+
+[node name="Camera2D" parent="player" index="2"]
+limit_left = 0
+limit_top = 0
+limit_right = 1665
+limit_bottom = 722
+
+[editable path="player"]

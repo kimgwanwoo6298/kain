@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://map"]
+[gd_scene load_steps=7 format=3 uid="uid://map"]
 
 [ext_resource type="PackedScene" path="res://scenes/MAP2/Layer_4_0.tscn" id="0_id"]
 [ext_resource type="PackedScene" path="res://scenes/MAP2/Layer_3_1.tscn" id="1_id"]
@@ -6,10 +6,9 @@
 [ext_resource type="PackedScene" path="res://scenes/MAP2/Layer_2_2.tscn" id="2_id"]
 [ext_resource type="PackedScene" path="res://scenes/MAP2/Layer_1_3.tscn" id="3_id"]
 [ext_resource type="PackedScene" path="res://scenes/MAP2/Layer_0_4.tscn" id="4_id"]
-[ext_resource type="PackedScene" uid="uid://qb00tedjgo81" path="res://scenes/player.tscn" id="7_srxyw"]
 
 [node name="map" type="TileMap"]
-position = Vector2(5, 50)
+position = Vector2(0, 64)
 tile_set = ExtResource("1_k3p1u")
 format = 2
 layer_0/tile_data = PackedInt32Array(983042, 65536, 7, 983043, 65536, 7, 983044, 65536, 7, 983045, 65536, 7, 983046, 65536, 7, 983047, 65536, 7, 983056, 65536, 7, 983057, 65536, 7, 983058, 65536, 7, 983059, 65536, 7, 983060, 65536, 7, 983061, 65536, 7, 983062, 65536, 7, 983063, 65536, 7, 983064, 65536, 7, 983065, 65536, 7, 983066, 65536, 7, 983067, 65536, 7, 983068, 65536, 7, 983069, 65536, 7, 983070, 65536, 7, 983071, 65536, 7, 983072, 65536, 7, 983073, 65536, 7, 983074, 65536, 7, 983075, 65536, 7, 983076, 65536, 7, 983077, 65536, 7, 983078, 65536, 7, 983079, 65536, 7, 917519, 458752, 14, 917518, 393216, 14, 917517, 327680, 14, 917516, 327680, 14, 917515, 327680, 14, 917514, 327680, 14, 917512, 131072, 14, 983048, 0, 15, 917513, 196608, 14, 983080, 196608, 13, 983081, 196608, 13, 983082, 196608, 13, 983083, 196608, 13, 983084, 196608, 13, 983085, 196608, 13, 983086, 196608, 13, 983087, 196608, 13, 983088, 196608, 13, 983089, 196608, 13, 983090, 196608, 13, 983091, 196608, 13, 917506, 327680, 13, 917555, 327680, 13)
@@ -26,6 +25,3 @@ tile_map_data = PackedByteArray()
 [node name="Layer_3_1" parent="." instance=ExtResource("1_id")]
 
 [node name="Layer_4_0" parent="." instance=ExtResource("0_id")]
-
-[node name="player" parent="." instance=ExtResource("7_srxyw")]
-position = Vector2(534, 274)
