@@ -1,11 +1,13 @@
-[gd_scene load_steps=42 format=3 uid="uid://qb00tedjgo81"]
+[gd_scene load_steps=51 format=3 uid="uid://qb00tedjgo81"]
 
 [ext_resource type="Script" uid="uid://dn6uq5da7binv" path="res://script/player.gd" id="1_60mlk"]
 [ext_resource type="Texture2D" uid="uid://7kr0kpndqrfn" path="res://ASSET/player/animations/breathing-idle/south/frame_000.png" id="2_i4ail"]
 [ext_resource type="Texture2D" uid="uid://dinmn7n7p6eug" path="res://ASSET/player/animations/fireball/east/frame_000.png" id="2_ujl30"]
 [ext_resource type="Texture2D" uid="uid://bx808kkr1kd7u" path="res://ASSET/player/animations/fireball/east/frame_001.png" id="3_31cv2"]
 [ext_resource type="Texture2D" uid="uid://dna023swpvjja" path="res://ASSET/player/animations/breathing-idle/south/frame_001.png" id="3_a38lo"]
+[ext_resource type="Texture2D" uid="uid://doub0xvct8cvo" path="res://ASSET/player/health/health_half.png" id="3_holxr"]
 [ext_resource type="Texture2D" uid="uid://b2moi1i7b5jnc" path="res://ASSET/player/animations/breathing-idle/south/frame_002.png" id="4_4ni07"]
+[ext_resource type="Texture2D" uid="uid://c3f142ogekitd" path="res://ASSET/player/health/health_empty.png" id="4_mx1m4"]
 [ext_resource type="Texture2D" uid="uid://ddj842j6ojull" path="res://ASSET/player/animations/fireball/east/frame_002.png" id="4_pf23h"]
 [ext_resource type="Texture2D" uid="uid://51kwma7r60d3" path="res://ASSET/player/animations/fireball/east/frame_003.png" id="5_dt7fs"]
 [ext_resource type="Texture2D" uid="uid://5majkhx85bqe" path="res://ASSET/player/animations/breathing-idle/south/frame_003.png" id="5_l71n6"]
@@ -20,15 +22,22 @@
 [ext_resource type="Texture2D" uid="uid://20vo0x0jomfi" path="res://ASSET/player/animations/jumping-1/east/frame_006.png" id="12_wnwbv"]
 [ext_resource type="Texture2D" uid="uid://cfgliw0morenb" path="res://ASSET/player/animations/jumping-1/east/frame_007.png" id="13_gl8cc"]
 [ext_resource type="Texture2D" uid="uid://7v107nidepwt" path="res://ASSET/player/animations/jumping-1/east/frame_008.png" id="14_487ah"]
+[ext_resource type="Texture2D" uid="uid://bvbwcm5rcdbb2" path="res://ASSET/player/animations/die/frame_000.png" id="14_hhpqf"]
 [ext_resource type="Texture2D" uid="uid://ca3063nnk0uqs" path="res://ASSET/player/animations/taking-punch/east/frame_000.png" id="14_t4otl"]
+[ext_resource type="Texture2D" uid="uid://cpdgsjd2wtvi3" path="res://ASSET/player/animations/die/frame_001.png" id="15_g5jhy"]
 [ext_resource type="Texture2D" uid="uid://bj1ap6o1c8k0k" path="res://ASSET/player/animations/taking-punch/east/frame_001.png" id="15_j2b1d"]
 [ext_resource type="Texture2D" uid="uid://vfbc0mco3qlt" path="res://ASSET/player/animations/running-6-frames/east/frame_000.png" id="15_md1ol"]
 [ext_resource type="Texture2D" uid="uid://dhjm3gl6eld75" path="res://ASSET/player/animations/running-6-frames/east/frame_001.png" id="16_bj30b"]
+[ext_resource type="Texture2D" uid="uid://bklm26aqcncpd" path="res://ASSET/player/animations/die/frame_002.png" id="16_holxr"]
 [ext_resource type="Texture2D" uid="uid://bk7ljswk3ugdb" path="res://ASSET/player/animations/running-6-frames/east/frame_002.png" id="17_jc3p3"]
+[ext_resource type="Texture2D" uid="uid://bvxnlwmt37vvf" path="res://ASSET/player/animations/die/frame_003.png" id="17_mx1m4"]
+[ext_resource type="Texture2D" uid="uid://c6m31jw6hiv41" path="res://ASSET/player/animations/die/frame_004.png" id="18_4gjji"]
 [ext_resource type="Texture2D" uid="uid://dfe8lpgt60udx" path="res://ASSET/player/animations/taking-punch/east/frame_004.png" id="18_giy8y"]
 [ext_resource type="Texture2D" uid="uid://bcqom8qhcogdk" path="res://ASSET/player/animations/running-6-frames/east/frame_003.png" id="18_hax0n"]
 [ext_resource type="Texture2D" uid="uid://bhbhs6y1rx0wu" path="res://ASSET/player/animations/taking-punch/east/frame_005.png" id="19_fdfoy"]
 [ext_resource type="Texture2D" uid="uid://6ipuwg65jrfv" path="res://ASSET/player/animations/running-6-frames/east/frame_004.png" id="19_t4otl"]
+[ext_resource type="Texture2D" uid="uid://b2nr1w7p7dmaj" path="res://ASSET/player/animations/die/frame_005.png" id="19_u2ulf"]
+[ext_resource type="Texture2D" uid="uid://ditjxjsxj1dlo" path="res://ASSET/player/animations/die/frame_006.png" id="20_6e8lb"]
 [ext_resource type="Texture2D" uid="uid://b0tn5obr6hfye" path="res://ASSET/player/animations/running-6-frames/east/frame_005.png" id="20_j2b1d"]
 [ext_resource type="Texture2D" uid="uid://d3rhhdajx8jr" path="res://ASSET/player/animations/running-slide/east/frame_000.png" id="27_gl8cc"]
 [ext_resource type="Texture2D" uid="uid://6kucxrrrasea" path="res://ASSET/player/animations/running-slide/east/frame_001.png" id="28_487ah"]
@@ -88,6 +97,32 @@ animations = [{
 "loop": true,
 "name": &"dash",
 "speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_hhpqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_g5jhy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_holxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_mx1m4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_4gjji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_u2ulf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_6e8lb")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -206,20 +241,23 @@ animations = [{
 size = Vector2(17, 53)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
-size = Vector2(43, 58)
+size = Vector2(72.5, 79)
 
 [node name="player" type="CharacterBody2D" groups=["player", "player_hitbox"]]
 script = ExtResource("1_60mlk")
+heart_full_texture = ExtResource("37_hax0n")
+heart_half_texture = ExtResource("3_holxr")
+heart_empty_texture = ExtResource("4_mx1m4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_60mlk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 1)
+position = Vector2(59, 1)
 scale = Vector2(0.96875, 1.09375)
 sprite_frames = SubResource("SpriteFrames_i4ail")
-animation = &"hurt"
+animation = &"die"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
@@ -232,7 +270,7 @@ shape = SubResource("RectangleShape2D_gl8cc")
 [node name="Hitbox" type="Area2D" parent="." groups=["player_hitbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(16.5, -10)
+position = Vector2(25.75, -9.5)
 shape = SubResource("RectangleShape2D_487ah")
 
 [node name="IFrameTimer" type="Timer" parent="."]
@@ -255,43 +293,73 @@ grow_vertical = 0
 scale = Vector2(0.1, 0.1)
 
 [node name="TextureRect" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect2" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect3" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect4" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect5" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect6" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect7" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect8" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect9" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect10" type="TextureRect" parent="HPhud/HBoxContainer"]
+custom_minimum_size = Vector2(348, 64)
 layout_mode = 2
 texture = ExtResource("37_hax0n")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

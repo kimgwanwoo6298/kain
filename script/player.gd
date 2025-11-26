@@ -5,21 +5,23 @@ extends CharacterBody2D
 @export var jump_velocity: float = -400.0
 @export var dash_speed: float = 300.0
 @export var slide_speed: float = 350.0
-@export var knockback_force: float = 350.0 # 강한 넉백
+@export var knockback_force: float = 350.0 
 
 @export var max_jumps: int = 2
 var jump_count: int = 0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 # --- [2] 체력 및 UI 설정 ---
-@export var max_hp: int = 5         # 화면에 배치한 하트 개수와 똑같이 설정하세요!
-var current_hp: int = 5
+@export var max_hp: int = 20 
+var current_hp: int = 20
 
-@export var heart_full_texture: Texture2D   # 인스펙터에 꽉 찬 하트 넣기
-@export var heart_empty_texture: Texture2D  # 인스펙터에 빈 하트 넣기
+@export var heart_full_texture: Texture2D
+@export var heart_half_texture: Texture2D
+@export var heart_empty_texture: Texture2D
 
 # --- [3] 상태 머신 설정 ---
-enum State { IDLE, RUN, JUMP, ATTACK, HIT, DASH, SLIDE }
+# [수정] DIE 상태 추가됨
+enum State { IDLE, RUN, JUMP, ATTACK, HIT, DASH, SLIDE, DIE }
 var current_state = State.IDLE
 
 # --- [4] 노드 가져오기 ---
@@ -27,24 +29,29 @@ var current_state = State.IDLE
 @onready var hitbox = $Hitbox
 @onready var hurtbox = $Hurtbox
 @onready var i_frame_timer = $IFrameTimer
-
-# [중요] 씬 트리 구조가 HUD -> HBoxContainer 맞는지 확인하세요.
-@onready var heart_container = $HUD/HBoxContainer 
+@onready var heart_container = $HPhud/HBoxContainer 
 
 func _ready():
-	# 시그널 연결
 	i_frame_timer.connect("timeout", _on_i_frame_timer_timeout)
 	animated_sprite.connect("animation_finished", _on_animated_sprite_2d_animation_finished)
 	
-	# 히트박스 초기화 (꺼둠)
 	hitbox.monitoring = false 
 	hitbox.monitorable = false 
 	
-	# 체력 및 UI 초기화
 	current_hp = max_hp
+	
+	await get_tree().create_timer(0.1).timeout
 	update_heart_ui()
 
 func _physics_process(delta):
+	# [중요] 죽었으면 물리 연산(움직임) 중단 (중력은 적용해도 됨)
+	if current_state == State.DIE:
+		velocity.x = 0
+		if not is_on_floor():
+			velocity.y += gravity * delta
+		move_and_slide()
+		return
+
 	# 중력 적용
 	if not is_on_floor():
 		velocity.y += gravity * delta
@@ -78,8 +85,6 @@ func run_state(_delta):
 	
 	if direction:
 		velocity.x = direction * speed
-		
-		# [방향 전환 로직] 왼쪽 보면 히트박스도 왼쪽으로!
 		if direction < 0:
 			animated_sprite.flip_h = true
 			hitbox.position.x = -abs(hitbox.position.x) 
@@ -100,8 +105,6 @@ func jump_state(_delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction:
 		velocity.x = direction * speed
-		
-		# 점프 중에도 방향 전환 반영
 		if direction < 0:
 			animated_sprite.flip_h = true
 			hitbox.position.x = -abs(hitbox.position.x)
@@ -133,7 +136,6 @@ func dash_state(_delta):
 	if dash_dir == 0: dash_dir = -1 if animated_sprite.flip_h else 1
 	velocity.x = dash_dir * dash_speed
 	
-	# 대시 중 방향 설정
 	if dash_dir < 0:
 		animated_sprite.flip_h = true
 		hitbox.position.x = -abs(hitbox.position.x)
@@ -153,12 +155,15 @@ func attack_state(_delta):
 func hit_state(delta):
 	animated_sprite.play("hurt")
 	if is_on_floor():
-		velocity.x = move_toward(velocity.x, 0, 1500 * delta) # 마찰력
+		velocity.x = move_toward(velocity.x, 0, 1500 * delta)
 
 # --- 상태 변경 함수 ---
 
 func change_state(new_state):
+	# 이미 죽었으면 상태 변경 불가
+	if current_state == State.DIE: return
 	if current_state == new_state: return
+	
 	current_state = new_state
 	
 	match new_state:
@@ -166,65 +171,93 @@ func change_state(new_state):
 			velocity.y = jump_velocity
 			jump_count = 1
 		State.ATTACK:
-			# [공격 시작] 히트박스 켜기 (감지 기능 + 피격 가능 상태)
 			hitbox.monitoring = true
 			hitbox.monitorable = true 
 			hitbox.visible = true
 		State.HIT:
 			hurtbox.monitoring = false
 			i_frame_timer.start()
+		State.DIE:
+			# [추가] 사망 상태 처리
+			velocity.x = 0
+			animated_sprite.play("die")
+			# 더 이상 맞지 않도록 설정
+			hurtbox.set_deferred("monitoring", false)
+			hitbox.set_deferred("monitoring", false)
 		State.SLIDE: pass
 		State.IDLE, State.RUN: jump_count = 0
 
 func _on_animated_sprite_2d_animation_finished():
 	var anim_name = animated_sprite.animation
+	
+	# [추가] 사망 모션이 끝나면 게임 오버 화면으로 이동
+	if anim_name == "die":
+		print("사망 애니메이션 종료 -> 게임 오버")
+		# 여기서 3초 동안 멈춰서 기다립니다.
+		await get_tree().create_timer(2.0).timeout
+		
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+		return
+
 	if anim_name == "attack" or anim_name == "sliding" or anim_name == "hurt":
-		# [공격 종료] 히트박스 끄기
 		hitbox.monitoring = false
 		hitbox.monitorable = false
 		hitbox.visible = false
-		change_state(State.IDLE)
+		
+		# 죽지 않았을 때만 IDLE로 복귀
+		if current_state != State.DIE:
+			change_state(State.IDLE)
 
 func _on_i_frame_timer_timeout():
-	hurtbox.monitoring = true
+	if current_state != State.DIE:
+		hurtbox.monitoring = true
 
 # --- [5] 데미지 및 체력 UI 관리 ---
 
 func update_heart_ui():
-	# 배치된 하트 이미지들을 가져와서 체력에 맞게 그림 바꾸기
-	if heart_container == null: return # 에러 방지
+	if heart_container == null: return
 	var hearts = heart_container.get_children()
 	
 	for i in range(hearts.size()):
-		if i < current_hp:
-			hearts[i].texture = heart_full_texture
+		var heart_value = (i + 1) * 2  
+		var current_heart = hearts[i]
+		
+		current_heart.custom_minimum_size = Vector2(348, 348)
+		current_heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		current_heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		
+		if current_hp >= heart_value:
+			current_heart.texture = heart_full_texture
+		elif current_hp == heart_value - 1:
+			if heart_half_texture != null:
+				current_heart.texture = heart_half_texture
+			else:
+				current_heart.texture = heart_empty_texture
 		else:
-			hearts[i].texture = heart_empty_texture
+			current_heart.texture = heart_empty_texture
 
 func take_damage(amount, source_pos = null, do_knockback = true):
-	if not hurtbox.monitoring: return
+	if current_state == State.DIE: return # 이미 죽었으면 무시
+	if not hurtbox.monitoring: return 
 	
-	# 1. 체력 감소 및 UI 갱신
+	# 1. 체력 감소
 	current_hp -= amount
 	if current_hp < 0: current_hp = 0
+	
 	update_heart_ui()
 	
-	# 2. 사망 처리
+	# 2. 사망 처리 (수정됨)
 	if current_hp <= 0:
-		print("플레이어 사망!")
-		
-		# [중요] 게임 오버 씬으로 이동!
-		# "res://scenes/game_over.tscn" 부분은 C님이 만드신 파일의 '진짜 경로'여야 합니다.
-		# (파일 시스템에서 game_over.tscn 우클릭 -> '경로 복사' 해서 붙여넣으세요)
-		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+		print("체력 0 -> 사망 상태로 전환")
+		change_state(State.DIE)
+		return # 이후 무적시간/넉백 로직 실행 안 함
 	
 	# 3. 무적 시간 발동
 	hurtbox.set_deferred("monitoring", false)
 	i_frame_timer.start()
 	
-	# 4. 슈퍼아머(넉백 없음) 체크
+	# 4. 슈퍼아머 체크
 	if do_knockback == false:
-		print("슈퍼아머 발동!")
 		var tween = create_tween()
 		tween.tween_property(animated_sprite, "modulate", Color.RED, 0.1)
 		tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.1)
@@ -241,7 +274,6 @@ func take_damage(amount, source_pos = null, do_knockback = true):
 		velocity.x = dir * knockback_force
 		velocity.y = 0
 
-# 내가 적을 때렸을 때
 func _on_hitbox_area_entered(area):
 	if area.is_in_group("enemy_hurtbox"):
 		if area.owner and area.owner.has_method("take_damage"):
