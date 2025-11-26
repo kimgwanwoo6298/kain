@@ -212,7 +212,11 @@ func take_damage(amount, source_pos = null, do_knockback = true):
 	# 2. 사망 처리
 	if current_hp <= 0:
 		print("플레이어 사망!")
-		# get_tree().reload_current_scene() # (원하면 주석 해제하여 재시작)
+		
+		# [중요] 게임 오버 씬으로 이동!
+		# "res://scenes/game_over.tscn" 부분은 C님이 만드신 파일의 '진짜 경로'여야 합니다.
+		# (파일 시스템에서 game_over.tscn 우클릭 -> '경로 복사' 해서 붙여넣으세요)
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 	
 	# 3. 무적 시간 발동
 	hurtbox.set_deferred("monitoring", false)
