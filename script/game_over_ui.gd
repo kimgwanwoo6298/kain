@@ -3,8 +3,8 @@ extends Control
 # [중요] 여기에 연결할 씬 파일 경로를 적어주세요!
 # 팀원에게 "게임 시작 씬"과 "타이틀 씬" 파일 위치가 어디냐고 물어보고 수정하면 됩니다.
 # 지금은 예시 경로입니다. 본인 프로젝트에 맞게 경로를 꼭 확인하세요!
-@export var game_scene_path: String = "res://scenes/levels/TestMap.tscn" 
-@export var title_scene_path: String = "res://scenes/ui/TitleScreen.tscn"
+@export var game_scene_path: String = "res://scenes/map1(jungle)_2d.tscn" 
+@export var title_scene_path: String = "res://scenes/start_screen.tscn"
 
 func _ready():
 	# 게임 오버 되면 마우스 커서가 보여야 버튼을 누르겠죠?
