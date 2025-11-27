@@ -244,6 +244,7 @@ size = Vector2(17, 53)
 size = Vector2(72.5, 79)
 
 [node name="player" type="CharacterBody2D" groups=["player", "player_hitbox"]]
+z_index = 1
 script = ExtResource("1_60mlk")
 heart_full_texture = ExtResource("37_hax0n")
 heart_half_texture = ExtResource("3_holxr")
