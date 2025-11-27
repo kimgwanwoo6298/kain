@@ -48,7 +48,7 @@
 [ext_resource type="Texture2D" uid="uid://dgwrrdqptnjao" path="res://ASSET/player/health/health_full.png" id="37_hax0n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_60mlk"]
-size = Vector2(19, 55)
+size = Vector2(17, 53)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i4ail"]
 animations = [{
@@ -250,7 +250,7 @@ heart_half_texture = ExtResource("3_holxr")
 heart_empty_texture = ExtResource("4_mx1m4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.5, -2.5)
+position = Vector2(0.5, -0.5)
 shape = SubResource("RectangleShape2D_60mlk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -262,6 +262,7 @@ animation = &"idle"
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Hurtbox" type="Area2D" parent="."]
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0.5, -0.5)

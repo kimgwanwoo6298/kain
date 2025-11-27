@@ -41,6 +41,9 @@ func _ready():
 	hitbox.monitoring = false 
 	hitbox.monitorable = false 
 	
+	# [★추가] 게임 시작 시 확실하게 '맞을 준비'를 시킴
+	hurtbox.monitoring = true
+	
 	current_hp = max_hp
 	
 	await get_tree().create_timer(0.1).timeout

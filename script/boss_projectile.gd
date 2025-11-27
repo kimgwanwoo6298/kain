@@ -1,39 +1,40 @@
-# boss_projectile.gd (발사체 스크립트 최종본)
-extends Area2D
+extends Area2D # 또는 Node2D, CharacterBody2D (사용하시는 노드에 맞게)
 
-var speed: float = 250.0 # 발사체 속도
-var direction: Vector2 = Vector2.RIGHT # 날아갈 방향
+@export var speed: float = 300.0
+@export var lifetime: float = 3.0 # 3초 뒤에 사라짐
 
-# _ready: 씬이 시작될 때 '스스로' 시그널을 연결
+var direction: Vector2 = Vector2.RIGHT
+var timer: float = 0.0
+
 func _ready():
-	body_entered.connect(_on_body_entered)
+	# 혹시 모를 안전장치 (생성 후 일정 시간 뒤 자동 삭제)
+	await get_tree().create_timer(lifetime).timeout
+	queue_free()
 
+func _process(delta):
+	# [★핵심 수정] 
+	# 기존: position.x += speed * delta (X축으로만 이동)
+	# 변경: position += direction * speed * delta (받은 방향으로 이동)
+	position += direction * speed * delta
 
-# [★수정] 발사체가 A님과 닿았을 때
+# 보스 스크립트에서 호출하는 함수
+func setup(pos: Vector2, dir: Vector2):
+	position = pos
+	direction = dir.normalized()
+	
+	# [옵션] 화살이나 미사일처럼 이미지가 회전해야 한다면 아래 주석 해제
+	rotation = direction.angle()
+
+# 플레이어와 부딪혔을 때 처리
 func _on_body_entered(body):
 	if body.is_in_group("player"):
-		# A님이 만든 'take_damage' 함수를 호출
-		body.take_damage(1) 
-		print("Player Hit by Projectile!")
-
-	# 플레이어에 닿으면 즉시 사라짐 (벽에 닿게 하려면 수정 필요)
-	queue_free()
+		if body.has_method("take_damage"):
+			body.take_damage(1, global_position) # 투사체 위치 정보 전달 (넉백용)
+			queue_free() # 맞았으니 투사체 삭제
 	
-	# 플레이어든 벽이든, 뭐든 닿으면 즉시 사라짐
-	queue_free()
+	# 벽(Floor)에 부딪히면 삭제 (필요 시 주석 해제)
+	# if body.is_in_group("floor"):
+	# 	queue_free()
 
-
-# 매 프레임 이동
-func _process(delta):
-	global_position += direction * speed * delta
-
-
-# [★중요] boss.gd가 이 함수를 호출합니다
-# "어디서, 어느 방향으로" 쏠지 설정하는 함수
-func setup(_start_position, _direction):
-	global_position = _start_position
-	direction = _direction
-	
-	# 만약 왼쪽으로 쏜다면, 스프라이트도 뒤집기
-	if direction == Vector2.LEFT:
-		$AnimatedSprite2D.flip_h = true
+# (만약 Area2D라면 body_entered 시그널을 연결해야 합니다)
+# 이 함수가 연결 안 되어 있다면 에디터에서 연결하거나 _ready에 연결 코드 추가 필요

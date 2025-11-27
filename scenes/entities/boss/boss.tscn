@@ -335,10 +335,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_neq0i"]
-size = Vector2(680.5, 301)
+size = Vector2(969.5, 445)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jncid"]
-size = Vector2(51.5, 52.5)
+size = Vector2(68, 80.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkk0s"]
 size = Vector2(33, 39)
@@ -348,20 +348,24 @@ scale = Vector2(2, 2)
 script = ExtResource("1_neq0i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(1.025, 1)
 sprite_frames = SubResource("SpriteFrames_lngmi")
-animation = &"teleport"
+animation = &"attack_melee"
+frame = 7
+frame_progress = 1.0
 
 [node name="DetectionRange" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange"]
-position = Vector2(7, 0)
+position = Vector2(-0.5, 3.5)
 shape = SubResource("RectangleShape2D_neq0i")
 debug_color = Color(1, 1, 1, 0.41960785)
 
 [node name="MeleeAttackBox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttackBox"]
-position = Vector2(17.25, 0.75)
+position = Vector2(11.5, 2.75)
 shape = SubResource("RectangleShape2D_jncid")
 disabled = true
 debug_color = Color(0.43243012, 0.19954824, 0.012096701, 0.41960785)
