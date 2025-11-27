@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://wmdynw2iu81y"]
+[gd_scene load_steps=5 format=3 uid="uid://wmdynw2iu81y"]
 
 [ext_resource type="PackedScene" uid="uid://map" path="res://scenes/MAP2/Map.tscn" id="1_m0okn"]
 [ext_resource type="PackedScene" uid="uid://qb00tedjgo81" path="res://scenes/player.tscn" id="2_jji5p"]
 [ext_resource type="PackedScene" uid="uid://dpr1qlr3woys2" path="res://scenes/entities/boss/boss.tscn" id="3_lk7cf"]
+[ext_resource type="AudioStream" uid="uid://debqr38s2vynf" path="res://ASSET/music/[SlipySlidy] [MapleStory BGM] Red Witch (KMST 1.2.415) (xDV6ShE-YUU).mp3" id="4_5kldx"]
 
 [node name="Node2D" type="Node2D"]
 position = Vector2(0, 17)
@@ -21,5 +22,10 @@ limit_bottom = 722
 
 [node name="boss" parent="." instance=ExtResource("3_lk7cf")]
 position = Vector2(1337, 453)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_5kldx")
+volume_db = -10.716
+autoplay = true
 
 [editable path="player"]

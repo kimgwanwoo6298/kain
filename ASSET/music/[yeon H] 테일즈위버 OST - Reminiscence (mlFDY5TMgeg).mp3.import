@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtj1s4bj1jfh5"
+path="res://.godot/imported/[yeon H] 테일즈위버 OST - Reminiscence (mlFDY5TMgeg).mp3-a1d5182e5312ddd4ed22c24011a7a078.mp3str"
+
+[deps]
+
+source_file="res://ASSET/music/[yeon H] 테일즈위버 OST - Reminiscence (mlFDY5TMgeg).mp3"
+dest_files=["res://.godot/imported/[yeon H] 테일즈위버 OST - Reminiscence (mlFDY5TMgeg).mp3-a1d5182e5312ddd4ed22c24011a7a078.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

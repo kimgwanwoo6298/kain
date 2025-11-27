@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://duum7alriduxj"]
+[gd_scene load_steps=5 format=3 uid="uid://duum7alriduxj"]
 
 [ext_resource type="Script" uid="uid://c5vybmpmtc5i0" path="res://script/game_over_ui.gd" id="1_y6ord"]
 [ext_resource type="FontFile" uid="uid://7tmfokul86sc" path="res://ASSET/폰트/DOSIyagiBoldface.ttf" id="2_lk38d"]
+[ext_resource type="AudioStream" uid="uid://ias3m0btwb1o" path="res://ASSET/music/[TheFryedman] Super Mario World Game Over (n5Fx5bWxZmE).mp3" id="3_tbwuq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nbgkd"]
 font = ExtResource("2_lk38d")
@@ -53,6 +54,11 @@ text = "Try Again"
 [node name="QuitButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 text = "Main Menu"
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_tbwuq")
+volume_db = -3.805
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

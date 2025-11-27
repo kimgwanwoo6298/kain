@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ias3m0btwb1o"
+path="res://.godot/imported/[TheFryedman] Super Mario World Game Over (n5Fx5bWxZmE).mp3-b0ea866a3702cb35de8ee37a726edcad.mp3str"
+
+[deps]
+
+source_file="res://ASSET/music/[TheFryedman] Super Mario World Game Over (n5Fx5bWxZmE).mp3"
+dest_files=["res://.godot/imported/[TheFryedman] Super Mario World Game Over (n5Fx5bWxZmE).mp3-b0ea866a3702cb35de8ee37a726edcad.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

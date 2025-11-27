@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://wdoy7yfhq3n3"
+path="res://.godot/imported/[Release - Topic] Be Honest (hAkvghnmfuk).mp3-ee9b0cdf1a8d037548a5275e0c6a23e8.mp3str"
+
+[deps]
+
+source_file="res://ASSET/music/[Release - Topic] Be Honest (hAkvghnmfuk).mp3"
+dest_files=["res://.godot/imported/[Release - Topic] Be Honest (hAkvghnmfuk).mp3-ee9b0cdf1a8d037548a5275e0c6a23e8.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

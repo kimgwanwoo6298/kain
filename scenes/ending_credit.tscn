@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://bu0peqbtcw2fg"]
+[gd_scene load_steps=15 format=3 uid="uid://bu0peqbtcw2fg"]
 
 [ext_resource type="Script" uid="uid://qd66ba3qvddb" path="res://script/ending_credit.gd" id="1_ulasy"]
+[ext_resource type="AudioStream" uid="uid://wdoy7yfhq3n3" path="res://ASSET/music/[Release - Topic] Be Honest (hAkvghnmfuk).mp3" id="2_aum02"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_4bqg0"]
 font_size = 70
@@ -29,6 +30,21 @@ font_size = 30
 [sub_resource type="LabelSettings" id="LabelSettings_p7t0s"]
 font_size = 40
 
+[sub_resource type="Animation" id="Animation_4bqg0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(255, 719)]
+}
+
 [sub_resource type="Animation" id="Animation_ifg2l"]
 resource_name = "scroll"
 length = 10.0
@@ -43,21 +59,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(255, 719), Vector2(255, -726.2158), Vector2(255, -728)]
-}
-
-[sub_resource type="Animation" id="Animation_4bqg0"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VBoxContainer:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(255, 719)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mqlgx"]
@@ -173,5 +174,10 @@ layout_mode = 2
 libraries = {
 &"": SubResource("AnimationLibrary_mqlgx")
 }
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_aum02")
+volume_db = -8.878
+autoplay = true
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

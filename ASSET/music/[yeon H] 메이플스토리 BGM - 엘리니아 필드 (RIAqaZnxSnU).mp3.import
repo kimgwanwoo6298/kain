@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://qhbn7efr21au"
+path="res://.godot/imported/[yeon H] 메이플스토리 BGM - 엘리니아 필드 (RIAqaZnxSnU).mp3-4e988859b13c6faba7a51cc472e9758b.mp3str"
+
+[deps]
+
+source_file="res://ASSET/music/[yeon H] 메이플스토리 BGM - 엘리니아 필드 (RIAqaZnxSnU).mp3"
+dest_files=["res://.godot/imported/[yeon H] 메이플스토리 BGM - 엘리니아 필드 (RIAqaZnxSnU).mp3-4e988859b13c6faba7a51cc472e9758b.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
