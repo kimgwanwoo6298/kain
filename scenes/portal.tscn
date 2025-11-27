@@ -11,7 +11,7 @@ size = Vector2(22, 21)
 script = ExtResource("1_jr6l0")
 texture_inactive = ExtResource("2_d4jfq")
 texture_active = ExtResource("3_dyed0")
-next_scene_path = "uid://map"
+next_scene_path = "uid://wmdynw2iu81y"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 
