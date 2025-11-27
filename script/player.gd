@@ -15,6 +15,9 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @export var max_hp: int = 20 
 var current_hp: int = 20
 
+# [추가] 공격력 변수 (기본값 3)
+@export var damage: int = 3
+
 @export var heart_full_texture: Texture2D
 @export var heart_half_texture: Texture2D
 @export var heart_empty_texture: Texture2D
@@ -277,4 +280,4 @@ func take_damage(amount, source_pos = null, do_knockback = true):
 func _on_hitbox_area_entered(area):
 	if area.is_in_group("enemy_hurtbox"):
 		if area.owner and area.owner.has_method("take_damage"):
-			area.owner.take_damage(1)
+			area.owner.take_damage(damage)

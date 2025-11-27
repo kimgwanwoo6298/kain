@@ -254,10 +254,10 @@ position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_60mlk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(59, 1)
+position = Vector2(-1, 1)
 scale = Vector2(0.96875, 1.09375)
 sprite_frames = SubResource("SpriteFrames_i4ail")
-animation = &"die"
+animation = &"idle"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
