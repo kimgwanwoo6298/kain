@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bu0peqbtcw2fg"]
+[gd_scene load_steps=16 format=3 uid="uid://bu0peqbtcw2fg"]
 
 [ext_resource type="Script" uid="uid://qd66ba3qvddb" path="res://script/ending_credit.gd" id="1_ulasy"]
 [ext_resource type="AudioStream" uid="uid://wdoy7yfhq3n3" path="res://ASSET/music/[Release - Topic] Be Honest (hAkvghnmfuk).mp3" id="2_aum02"]
@@ -24,13 +24,32 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_w23j2"]
 font_size = 25
 
+[sub_resource type="LabelSettings" id="LabelSettings_ifg2l"]
+font_size = 22
+
 [sub_resource type="LabelSettings" id="LabelSettings_tmk6r"]
 font_size = 30
 
 [sub_resource type="LabelSettings" id="LabelSettings_p7t0s"]
 font_size = 40
 
-[sub_resource type="Animation" id="Animation_4bqg0"]
+[sub_resource type="Animation" id="Animation_aum02"]
+resource_name = "scroll"
+length = 17.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(255, 719), Vector2(255, -959)]
+}
+
+[sub_resource type="Animation" id="Animation_w2pri"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -45,26 +64,10 @@ tracks/0/keys = {
 "values": [Vector2(255, 719)]
 }
 
-[sub_resource type="Animation" id="Animation_ifg2l"]
-resource_name = "scroll"
-length = 10.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VBoxContainer:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 8.1, 8.11),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(255, 719), Vector2(255, -726.2158), Vector2(255, -728)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_mqlgx"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cv4tx"]
 _data = {
-&"RESET": SubResource("Animation_4bqg0"),
-&"scroll": SubResource("Animation_ifg2l")
+&"RESET": SubResource("Animation_w2pri"),
+&"scroll": SubResource("Animation_aum02")
 }
 
 [node name="EndingCredit" type="Control"]
@@ -92,8 +95,8 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -385.0
 offset_top = 719.0
-offset_right = 406.0
-offset_bottom = 1489.0093
+offset_right = 439.0006
+offset_bottom = 1631.0012
 grow_horizontal = 2
 
 [node name="Label" type="Label" parent="VBoxContainer"]
@@ -103,12 +106,12 @@ label_settings = SubResource("LabelSettings_4bqg0")
 
 [node name="Label17" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                                      -Created by-"
+text = "                                       -Created by-"
 label_settings = SubResource("LabelSettings_ulasy")
 
 [node name="Label18" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                                    TEAM - ㄱ돌이"
+text = "                                     TEAM - ㄱ돌이"
 label_settings = SubResource("LabelSettings_ulasy")
 
 [node name="Label2" type="Label" parent="VBoxContainer"]
@@ -116,7 +119,7 @@ layout_mode = 2
 
 [node name="Label3" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                        Player programming - 김관우"
+text = "                       Player programming - 김관우"
 label_settings = SubResource("LabelSettings_aum02")
 
 [node name="Label4" type="Label" parent="VBoxContainer"]
@@ -140,7 +143,7 @@ layout_mode = 2
 
 [node name="Label9" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "Art Assets - Itch.io Free Assets, SpriteFusion, OpenGameArt, PixelLab"
+text = "   Art Assets - Itch.io Free Assets, SpriteFusion, OpenGameArt, PixelLab"
 label_settings = SubResource("LabelSettings_udy1h")
 
 [node name="Label10" type="Label" parent="VBoxContainer"]
@@ -148,36 +151,45 @@ layout_mode = 2
 
 [node name="Label11" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                    Engine & Tools - Godot Engine 4.5, GitHub"
+text = "                     Engine & Tools - Godot Engine 4.5, GitHub"
 label_settings = SubResource("LabelSettings_w23j2")
 
 [node name="Label12" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 
-[node name="Label13" type="Label" parent="VBoxContainer"]
+[node name="Label19" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                            Special Thanks - Gemini"
-label_settings = SubResource("LabelSettings_tmk6r")
+text = "                         BGM: [Release - Topic] Be Honest (hAkvghnmfuk), 
+       [SlipySlidy] [MapleStory BGM] Red Witch (KMST 1.2.415) (xDV6ShE-YUU),
+            [TheFryedman] Super Mario World Game Over (n5Fx5bWxZmE), 
+                [yeon H] 메이플스토리 BGM - 엘리니아 필드 (RIAqaZnxSnU), 
+                 [yeon H] 테일즈위버 OST - Reminiscence (mlFDY5TMgeg)"
+label_settings = SubResource("LabelSettings_ifg2l")
 
 [node name="Label14" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 
-[node name="Label15" type="Label" parent="VBoxContainer"]
+[node name="Label13" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                 Thank You for Playing!"
-label_settings = SubResource("LabelSettings_p7t0s")
+text = "                             Special Thanks - Gemini"
+label_settings = SubResource("LabelSettings_tmk6r")
 
 [node name="Label16" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_mqlgx")
-}
+[node name="Label15" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "                   Thank You for Playing!"
+label_settings = SubResource("LabelSettings_p7t0s")
 
 [node name="BGM" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_aum02")
 volume_db = -8.878
 autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cv4tx")
+}
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
