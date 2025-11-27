@@ -254,8 +254,8 @@ heart_empty_texture = ExtResource("4_mx1m4")
 position = Vector2(0.5, -0.5)
 shape = SubResource("RectangleShape2D_60mlk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(-1, 1)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["player"]]
+position = Vector2(0, 1)
 scale = Vector2(0.96875, 1.09375)
 sprite_frames = SubResource("SpriteFrames_i4ail")
 animation = &"idle"
@@ -272,7 +272,7 @@ shape = SubResource("RectangleShape2D_gl8cc")
 [node name="Hitbox" type="Area2D" parent="." groups=["player_hitbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(25.75, -9.5)
+position = Vector2(24, -8)
 shape = SubResource("RectangleShape2D_487ah")
 
 [node name="IFrameTimer" type="Timer" parent="."]

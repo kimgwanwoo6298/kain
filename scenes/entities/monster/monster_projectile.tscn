@@ -1,0 +1,85 @@
+[gd_scene load_steps=13 format=3 uid="uid://c0xt18nu1vluh"]
+
+[ext_resource type="Texture2D" uid="uid://dl7e35kos31bj" path="res://ASSET/monster/projectile_sprite.png" id="1_jf5xu"]
+[ext_resource type="Script" uid="uid://bohapmyff7fy5" path="res://script/monster_projectile.gd" id="2_wfy04"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfy04"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pni55"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wefqd"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbyrr"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhdis"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwiec"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arrfn"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8q30i"]
+atlas = ExtResource("1_jf5xu")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_myugw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfy04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pni55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wefqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbyrr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhdis")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwiec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arrfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8q30i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gv127"]
+radius = 27.0
+
+[node name="MonsterProjectile" type="Area2D"]
+collision_mask = 3
+script = ExtResource("2_wfy04")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_myugw")
+frame = 7
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gv127")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

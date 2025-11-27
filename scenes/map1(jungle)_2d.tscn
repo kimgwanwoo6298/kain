@@ -1,12 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://bojerxydpnvgh"]
+[gd_scene load_steps=7 format=3 uid="uid://bojerxydpnvgh"]
 
+[ext_resource type="Script" uid="uid://dqp8sohv3er2i" path="res://script/map1.gd" id="1_8ykrr"]
 [ext_resource type="PackedScene" uid="uid://bmvumvey10mvj" path="res://MAP1/Map.tscn" id="1_kxaba"]
 [ext_resource type="PackedScene" uid="uid://qb00tedjgo81" path="res://scenes/player.tscn" id="2_ux3yw"]
 [ext_resource type="PackedScene" uid="uid://c7jlq7sfhg7h8" path="res://scenes/portal.tscn" id="3_5rnfh"]
 [ext_resource type="AudioStream" uid="uid://qhbn7efr21au" path="res://ASSET/music/[yeon H] 메이플스토리 BGM - 엘리니아 필드 (RIAqaZnxSnU).mp3" id="4_vguaq"]
+[ext_resource type="PackedScene" uid="uid://bys6f6ep3jiwn" path="res://scenes/entities/monster/monster.tscn" id="5_blobv"]
 
 [node name="Node2D" type="Node2D"]
 position = Vector2(154, 51)
+script = ExtResource("1_8ykrr")
 
 [node name="map" parent="." instance=ExtResource("1_kxaba")]
 position = Vector2(-379, -242)
@@ -29,5 +32,14 @@ scale = Vector2(1.8, 1.8)
 stream = ExtResource("4_vguaq")
 volume_db = -8.878
 autoplay = true
+
+[node name="Monster" parent="." instance=ExtResource("5_blobv")]
+position = Vector2(628, 373)
+
+[node name="Monster2" parent="." instance=ExtResource("5_blobv")]
+position = Vector2(842, 517)
+
+[node name="Monster3" parent="." instance=ExtResource("5_blobv")]
+position = Vector2(1095, 317)
 
 [editable path="player"]
