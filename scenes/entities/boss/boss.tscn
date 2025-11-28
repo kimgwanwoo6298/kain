@@ -338,7 +338,7 @@ animations = [{
 size = Vector2(969.5, 445)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jncid"]
-size = Vector2(68, 80.5)
+size = Vector2(68, 76.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkk0s"]
 size = Vector2(33, 39)
@@ -365,7 +365,7 @@ debug_color = Color(1, 1, 1, 0.41960785)
 [node name="MeleeAttackBox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttackBox"]
-position = Vector2(11.5, 2.75)
+position = Vector2(0.5, 4.125)
 shape = SubResource("RectangleShape2D_jncid")
 disabled = true
 debug_color = Color(0.43243012, 0.19954824, 0.012096701, 0.41960785)
