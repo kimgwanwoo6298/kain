@@ -335,7 +335,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_neq0i"]
-size = Vector2(969.5, 445)
+size = Vector2(817.25, 402.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jncid"]
 size = Vector2(68, 76.25)
@@ -358,7 +358,7 @@ frame_progress = 1.0
 [node name="DetectionRange" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange"]
-position = Vector2(-0.5, 3.5)
+position = Vector2(2, 3.5)
 shape = SubResource("RectangleShape2D_neq0i")
 debug_color = Color(1, 1, 1, 0.41960785)
 

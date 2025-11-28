@@ -241,7 +241,7 @@ animations = [{
 size = Vector2(17, 53)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
-size = Vector2(74.25, 69.5)
+size = Vector2(79.0625, 69.5)
 
 [node name="player" type="CharacterBody2D" groups=["player", "player_hitbox"]]
 z_index = 1
@@ -272,7 +272,7 @@ shape = SubResource("RectangleShape2D_gl8cc")
 [node name="Hitbox" type="Area2D" parent="." groups=["player_hitbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(30, -10)
+position = Vector2(34, -8)
 shape = SubResource("RectangleShape2D_487ah")
 
 [node name="IFrameTimer" type="Timer" parent="."]

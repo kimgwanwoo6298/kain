@@ -33,6 +33,35 @@ font_size = 30
 [sub_resource type="LabelSettings" id="LabelSettings_p7t0s"]
 font_size = 40
 
+[sub_resource type="Animation" id="Animation_w2pri"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(255, 719)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(10.166667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"wait_and_go_to_title"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_aum02"]
 resource_name = "scroll"
 length = 17.0
@@ -47,21 +76,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(255, 719), Vector2(255, -959)]
-}
-
-[sub_resource type="Animation" id="Animation_w2pri"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VBoxContainer:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(255, 719)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cv4tx"]
@@ -96,7 +110,7 @@ anchor_right = 0.5
 offset_left = -385.0
 offset_top = 719.0
 offset_right = 439.0006
-offset_bottom = 1631.0012
+offset_bottom = 3820.0
 grow_horizontal = 2
 
 [node name="Label" type="Label" parent="VBoxContainer"]
@@ -119,7 +133,7 @@ layout_mode = 2
 
 [node name="Label3" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                       Player programming - 김관우"
+text = "                        boss programming  - 김관우"
 label_settings = SubResource("LabelSettings_aum02")
 
 [node name="Label4" type="Label" parent="VBoxContainer"]
@@ -127,7 +141,7 @@ layout_mode = 2
 
 [node name="Label5" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                            AI programming - 김정혁"
+text = "                       player programming - 김정혁"
 label_settings = SubResource("LabelSettings_w2pri")
 
 [node name="Label6" type="Label" parent="VBoxContainer"]
@@ -143,7 +157,10 @@ layout_mode = 2
 
 [node name="Label9" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "   Art Assets - Itch.io Free Assets, SpriteFusion, OpenGameArt, PixelLab"
+text = "  
+                     Development Period Sep 17, 2025 - Nov 28, 2025
+
+ Art Assets - Itch.io Free Assets, SpriteFusion, OpenGameArt, PixelLab"
 label_settings = SubResource("LabelSettings_udy1h")
 
 [node name="Label10" type="Label" parent="VBoxContainer"]
@@ -177,9 +194,32 @@ label_settings = SubResource("LabelSettings_tmk6r")
 [node name="Label16" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 
+[node name="Label20" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "
+
+
+
+
+
+
+
+
+
+
+"
+
 [node name="Label15" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "                   Thank You for Playing!"
+text = "                   Thank You for Playing!
+
+
+
+
+
+
+
+"
 label_settings = SubResource("LabelSettings_p7t0s")
 
 [node name="BGM" type="AudioStreamPlayer" parent="."]

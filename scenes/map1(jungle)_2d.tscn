@@ -28,10 +28,10 @@ limit_bottom = 770
 position = Vector2(0, 0)
 
 [node name="Hitbox" parent="player" index="4"]
-position = Vector2(35, 14)
+position = Vector2(-2, 18)
 
 [node name="CollisionShape2D" parent="player/Hitbox" index="0"]
-position = Vector2(-11, -19)
+position = Vector2(48, -27)
 
 [node name="Portal" parent="." instance=ExtResource("3_5rnfh")]
 position = Vector2(1167, 313)
