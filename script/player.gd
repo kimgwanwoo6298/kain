@@ -15,15 +15,18 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @export var max_hp: int = 20 
 var current_hp: int = 20
 
-# [추가] 공격력 변수 (기본값 3)
+# 공격력 변수
 @export var damage: int = 3
 
 @export var heart_full_texture: Texture2D
 @export var heart_half_texture: Texture2D
 @export var heart_empty_texture: Texture2D
 
+# [추가] 자동 회복 관련 변수
+var regen_delay_timer: Timer = null
+var regen_tick_timer: Timer = null
+
 # --- [3] 상태 머신 설정 ---
-# [수정] DIE 상태 추가됨
 enum State { IDLE, RUN, JUMP, ATTACK, HIT, DASH, SLIDE, DIE }
 var current_state = State.IDLE
 
@@ -40,17 +43,33 @@ func _ready():
 	
 	hitbox.monitoring = false 
 	hitbox.monitorable = false 
-	
-	# [★추가] 게임 시작 시 확실하게 '맞을 준비'를 시킴
 	hurtbox.monitoring = true
 	
 	current_hp = max_hp
 	
+	# [추가] 자동 회복 타이머 생성 및 설정 (코드에서 직접 생성)
+	setup_regen_system()
+	
 	await get_tree().create_timer(0.1).timeout
 	update_heart_ui()
 
+# [추가] 회복 시스템 초기화 함수
+func setup_regen_system():
+	# 1. 대기 타이머 (5초)
+	regen_delay_timer = Timer.new()
+	regen_delay_timer.wait_time = 5.0
+	regen_delay_timer.one_shot = true # 한 번만 실행
+	regen_delay_timer.timeout.connect(_on_regen_delay_timeout)
+	add_child(regen_delay_timer)
+	
+	# 2. 회복 타이머 (1초 간격)
+	regen_tick_timer = Timer.new()
+	regen_tick_timer.wait_time = 1.0
+	regen_tick_timer.one_shot = false # 반복 실행
+	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
+	add_child(regen_tick_timer)
+
 func _physics_process(delta):
-	# [중요] 죽었으면 물리 연산(움직임) 중단 (중력은 적용해도 됨)
 	if current_state == State.DIE:
 		velocity.x = 0
 		if not is_on_floor():
@@ -58,7 +77,6 @@ func _physics_process(delta):
 		move_and_slide()
 		return
 
-	# 중력 적용
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
@@ -93,10 +111,10 @@ func run_state(_delta):
 		velocity.x = direction * speed
 		if direction < 0:
 			animated_sprite.flip_h = true
-			hitbox.position.x = -abs(hitbox.position.x) 
+			hitbox.scale.x = -1 
 		else:
 			animated_sprite.flip_h = false
-			hitbox.position.x = abs(hitbox.position.x)
+			hitbox.scale.x = 1  
 	else:
 		velocity.x = 0
 		change_state(State.IDLE)
@@ -113,10 +131,10 @@ func jump_state(_delta):
 		velocity.x = direction * speed
 		if direction < 0:
 			animated_sprite.flip_h = true
-			hitbox.position.x = -abs(hitbox.position.x)
+			hitbox.scale.x = -1
 		else:
 			animated_sprite.flip_h = false
-			hitbox.position.x = abs(hitbox.position.x)
+			hitbox.scale.x = 1
 	else:
 		velocity.x = 0
 
@@ -125,6 +143,10 @@ func jump_state(_delta):
 		jump_count += 1
 		animated_sprite.frame = 0 
 		animated_sprite.play("jump")
+
+	if Input.is_action_just_pressed("ui_attack"):
+		change_state(State.ATTACK)
+		return
 
 	if is_on_floor():
 		if direction: change_state(State.RUN)
@@ -144,10 +166,10 @@ func dash_state(_delta):
 	
 	if dash_dir < 0:
 		animated_sprite.flip_h = true
-		hitbox.position.x = -abs(hitbox.position.x)
+		hitbox.scale.x = -1
 	else:
 		animated_sprite.flip_h = false
-		hitbox.position.x = abs(hitbox.position.x)
+		hitbox.scale.x = 1
 
 	if Input.is_action_just_pressed("ui_down"): change_state(State.SLIDE); return
 	if Input.is_action_just_pressed("ui_jump"): change_state(State.JUMP); return
@@ -156,7 +178,18 @@ func dash_state(_delta):
 
 func attack_state(_delta):
 	animated_sprite.play("attack")
-	velocity.x = 0
+	if is_on_floor():
+		velocity.x = 0 
+	else:
+		var direction = Input.get_axis("ui_left", "ui_right")
+		if direction:
+			velocity.x = direction * speed
+			if direction < 0:
+				animated_sprite.flip_h = true
+				hitbox.scale.x = -1
+			else:
+				animated_sprite.flip_h = false
+				hitbox.scale.x = 1
 
 func hit_state(delta):
 	animated_sprite.play("hurt")
@@ -166,7 +199,6 @@ func hit_state(delta):
 # --- 상태 변경 함수 ---
 
 func change_state(new_state):
-	# 이미 죽었으면 상태 변경 불가
 	if current_state == State.DIE: return
 	if current_state == new_state: return
 	
@@ -184,10 +216,8 @@ func change_state(new_state):
 			hurtbox.monitoring = false
 			i_frame_timer.start()
 		State.DIE:
-			# [추가] 사망 상태 처리
 			velocity.x = 0
 			animated_sprite.play("die")
-			# 더 이상 맞지 않도록 설정
 			hurtbox.set_deferred("monitoring", false)
 			hitbox.set_deferred("monitoring", false)
 		State.SLIDE: pass
@@ -196,21 +226,23 @@ func change_state(new_state):
 func _on_animated_sprite_2d_animation_finished():
 	var anim_name = animated_sprite.animation
 	
-	# [추가] 사망 모션이 끝나면 게임 오버 화면으로 이동
 	if anim_name == "die":
-		print("사망 애니메이션 종료 -> 게임 오버")
-		# 여기서 3초 동안 멈춰서 기다립니다.
 		await get_tree().create_timer(2.0).timeout
-		
 		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 		return
 
-	if anim_name == "attack" or anim_name == "sliding" or anim_name == "hurt":
+	if anim_name == "attack":
 		hitbox.monitoring = false
 		hitbox.monitorable = false
 		hitbox.visible = false
-		
-		# 죽지 않았을 때만 IDLE로 복귀
+		if current_state != State.DIE:
+			if is_on_floor(): change_state(State.IDLE)
+			else: change_state(State.JUMP)
+
+	elif anim_name == "sliding" or anim_name == "hurt":
+		hitbox.monitoring = false
+		hitbox.monitorable = false
+		hitbox.visible = false
 		if current_state != State.DIE:
 			change_state(State.IDLE)
 
@@ -218,7 +250,29 @@ func _on_i_frame_timer_timeout():
 	if current_state != State.DIE:
 		hurtbox.monitoring = true
 
-# --- [5] 데미지 및 체력 UI 관리 ---
+# --- [추가됨] 자동 회복 로직 ---
+
+# 1. 5초가 지났을 때 (이제 회복 시작!)
+func _on_regen_delay_timeout():
+	print(">>> 5초 경과: 자동 회복 시작")
+	regen_tick_timer.start() # 1초 간격 회복 타이머 켜기
+
+# 2. 1초마다 실행 (체력 +1)
+func _on_regen_tick_timeout():
+	# 체력이 꽉 찼으면 멈춤
+	if current_hp >= max_hp:
+		regen_tick_timer.stop()
+		return
+		
+	# 체력 회복
+	current_hp += 1
+	if current_hp > max_hp: current_hp = max_hp
+	
+	# UI 갱신
+	update_heart_ui()
+	print(">>> 체력 회복중... 현재: ", current_hp)
+
+# -----------------------------
 
 func update_heart_ui():
 	if heart_container == null: return
@@ -243,33 +297,31 @@ func update_heart_ui():
 			current_heart.texture = heart_empty_texture
 
 func take_damage(amount, source_pos = null, do_knockback = true):
-	if current_state == State.DIE: return # 이미 죽었으면 무시
+	if current_state == State.DIE: return 
 	if not hurtbox.monitoring: return 
 	
-	# 1. 체력 감소
+	# [추가] 맞았으니까 회복 중단 및 대기 시간 리셋!
+	regen_tick_timer.stop() # 회복 멈춰!
+	regen_delay_timer.start() # 다시 5초 세기 시작!
+	
 	current_hp -= amount
 	if current_hp < 0: current_hp = 0
 	
 	update_heart_ui()
 	
-	# 2. 사망 처리 (수정됨)
 	if current_hp <= 0:
-		print("체력 0 -> 사망 상태로 전환")
 		change_state(State.DIE)
-		return # 이후 무적시간/넉백 로직 실행 안 함
+		return 
 	
-	# 3. 무적 시간 발동
 	hurtbox.set_deferred("monitoring", false)
 	i_frame_timer.start()
 	
-	# 4. 슈퍼아머 체크
 	if do_knockback == false:
 		var tween = create_tween()
 		tween.tween_property(animated_sprite, "modulate", Color.RED, 0.1)
 		tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.1)
 		return 
 
-	# 5. 넉백 적용
 	change_state(State.HIT)
 	if source_pos != null:
 		var knockback_dir = (global_position - source_pos).normalized()

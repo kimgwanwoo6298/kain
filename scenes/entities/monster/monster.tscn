@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://bys6f6ep3jiwn"]
+
+[ext_resource type="Script" uid="uid://c1hdlsgftjhbs" path="res://script/monster.gd" id="1_j2apn"]
+[ext_resource type="Texture2D" uid="uid://bwgm2l7gu5tjm" path="res://ASSET/monster/Attack3.png" id="1_kemo6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kemo6"]
+atlas = ExtResource("1_kemo6")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2apn"]
+atlas = ExtResource("1_kemo6")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uy8wb"]
+atlas = ExtResource("1_kemo6")
+region = Rect2(600, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3bnh"]
+atlas = ExtResource("1_kemo6")
+region = Rect2(750, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hrvc3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kemo6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2apn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uy8wb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3bnh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uy8wb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2apn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kemo6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygf5n"]
+size = Vector2(49, 41.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kemo6"]
+
+[node name="Monster" type="CharacterBody2D"]
+position = Vector2(5, 0)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_j2apn")
+attack_interval = 8.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["enemy"]]
+sprite_frames = SubResource("SpriteFrames_hrvc3")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.2705484
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["enemy_hurtbox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(8, 4)
+shape = SubResource("RectangleShape2D_ygf5n")
+
+[node name="AttackTimer" type="Timer" parent="."]
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(7, -7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7, 4)
+shape = SubResource("RectangleShape2D_kemo6")
