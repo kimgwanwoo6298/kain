@@ -231,7 +231,7 @@ func _on_animated_sprite_animation_finished():
 		
 		# 4. 엔딩 크레딧 씬으로 이동!
 		# [주의] 경로가 본인 프로젝트 파일명과 정확히 일치해야 합니다!
-		get_tree().change_scene_to_file("res://scenes/EndingCredit.tscn")
+		get_tree().change_scene_to_file("res://scenes/ending_credit.tscn")
 		
 		# 5. 삭제
 		queue_free()
