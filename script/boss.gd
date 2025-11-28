@@ -217,6 +217,23 @@ func _on_animated_sprite_animation_finished():
 	elif current_anim == "hit":
 		change_state(State.CHASING)
 	elif current_anim == "die":
+		print("보스 사망! 엔딩 시퀀스 시작")
+		
+		# 1. 보스 모습 숨기기
+		visible = false 
+		
+		# 2. 보스 로직 완전히 멈추기 (중요!)
+		set_process(false) 
+		set_physics_process(false)
+		
+		# 3. 3초 대기 (비장미)
+		await get_tree().create_timer(3.0).timeout
+		
+		# 4. 엔딩 크레딧 씬으로 이동!
+		# [주의] 경로가 본인 프로젝트 파일명과 정확히 일치해야 합니다!
+		get_tree().change_scene_to_file("res://scenes/EndingCredit.tscn")
+		
+		# 5. 삭제
 		queue_free()
 
 func _on_detection_range_body_entered(body):
